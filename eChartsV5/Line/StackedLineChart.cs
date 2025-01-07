@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -58,21 +59,38 @@ namespace eChartsV5.Line
             set => SetValue(XAxisData, value);
         }
 
-        public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ISeries[]), typeof(BasicAreaChart));
-
-        public ISeries[] Series
-        {
-            get => (ISeries[])GetValue(SeriesData);
-            set => SetValue(SeriesData, value);
-        }
-
+        
         public static readonly DependencyProperty BoundaryGapData =
             DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(BasicAreaChart));
         public bool BoundaryGap
         {
             get => (bool)GetValue(BoundaryGapData);
             set => SetValue(BoundaryGapData, value);
+        }
+
+        public static readonly DependencyProperty LegendData =
+            DependencyProperty.Register(" Legend", typeof(string[]), typeof(BasicAreaChart));
+        public string[] Legend
+        {
+            get => (string[])GetValue(LegendData);
+            set => SetValue (LegendData, value);
+        }
+
+        public static readonly DependencyProperty TitleData =
+                DependencyProperty.Register("Title", typeof(string), typeof(BasicAreaChart));
+        public string Title
+        {
+            get => (string)GetValue(TitleData);
+            set => SetValue(TitleData, value);
+        }
+
+        public static readonly DependencyProperty SeriesData =
+            DependencyProperty.Register("Series", typeof(IEnumerable<ISeries>), typeof(StackedLineChart));
+
+        public IEnumerable<ISeries> Series
+        {
+            get => (IEnumerable<ISeries>)GetValue(SeriesData);
+            set => SetValue(SeriesData, value);
         }
 
         #endregion
@@ -86,68 +104,37 @@ namespace eChartsV5.Line
         }
         protected override string GetOption()
         {
-          return @"{
-                  title: {
-                    text: 'Stacked Line'
-                  },
-                  tooltip: {
+          return @$"{{
+                  title: {{
+                    text: '{Title}'
+                  }},
+                  tooltip: {{
                     trigger: 'axis'
-                  },
-                  legend: {
-                    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
-                  },
-                  grid: {
+                  }},
+                  legend: {{
+                    data: {JsonSerializer.Serialize(Legend)}
+                  }},
+                  grid: {{
                     left: '3%',
                     right: '4%',
                     bottom: '3%',
                     containLabel: true
-                  },
-                  toolbox: {
-                    feature: {
-                      saveAsImage: {}
-                    }
-                  },
-                  xAxis: {
+                  }},
+                  toolbox: {{
+                    feature: {{
+                      saveAsImage: {{}}
+                    }}
+                  }},
+                  xAxis: {{
                     type: 'category',
                     boundaryGap: false,
-                    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-                  },
-                  yAxis: {
+                    data: {JsonSerializer.Serialize(XAxis)}
+                  }},
+                  yAxis: {{
                     type: 'value'
-                  },
-                  series: [
-                    {
-                      name: 'Email',
-                      type: 'line',
-                      stack: 'Total',
-                      data: [120, 132, 101, 134, 90, 230, 210]
-                    },
-                    {
-                      name: 'Union Ads',
-                      type: 'line',
-                      stack: 'Total',
-                      data: [220, 182, 191, 234, 290, 330, 310]
-                    },
-                    {
-                      name: 'Video Ads',
-                      type: 'line',
-                      stack: 'Total',
-                      data: [150, 232, 201, 154, 190, 330, 410]
-                    },
-                    {
-                      name: 'Direct',
-                      type: 'line',
-                      stack: 'Total',
-                      data: [320, 332, 301, 334, 390, 330, 320]
-                    },
-                    {
-                      name: 'Search Engine',
-                      type: 'line',
-                      stack: 'Total',
-                      data: [820, 932, 901, 934, 1290, 1330, 1320]
-                    }
-                  ]
-                }";
+                  }},
+                  series: {JsonSerializer.Serialize(Series)}
+                }}";
         }
 
     }
