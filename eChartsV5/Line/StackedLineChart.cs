@@ -52,7 +52,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(string[]), typeof(BasicAreaChart));
+            DependencyProperty.Register("XAxis", typeof(string[]), typeof(StackedLineChart));
         public string[] XAxis
         {
             get => (string[])GetValue(XAxisData);
@@ -61,7 +61,7 @@ namespace eChartsV5.Line
 
         
         public static readonly DependencyProperty BoundaryGapData =
-            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(BasicAreaChart));
+            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(StackedLineChart));
         public bool BoundaryGap
         {
             get => (bool)GetValue(BoundaryGapData);
@@ -69,7 +69,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty LegendData =
-            DependencyProperty.Register(" Legend", typeof(string[]), typeof(BasicAreaChart));
+            DependencyProperty.Register(" Legend", typeof(string[]), typeof(StackedLineChart));
         public string[] Legend
         {
             get => (string[])GetValue(LegendData);
@@ -77,7 +77,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty TitleData =
-                DependencyProperty.Register("Title", typeof(string), typeof(BasicAreaChart));
+                DependencyProperty.Register("Title", typeof(string), typeof(StackedLineChart));
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -100,7 +100,7 @@ namespace eChartsV5.Line
         }
         protected override void Initialization()
         {
-            throw new NotImplementedException();
+            
         }
         protected override string GetOption()
         {
