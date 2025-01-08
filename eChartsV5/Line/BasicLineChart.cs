@@ -80,14 +80,14 @@ namespace eChartsV5.Line
             return $@"{{
                           xAxis: {{
                             type: 'category',
-                            data: {JsonSerializer.Serialize(XAxis)}
+                            data: {Serialize(XAxis)}
                           }},
                           yAxis: {{
                             type: 'value'
                           }},
                           series: [
                             {{
-                              data: {JsonSerializer.Serialize(Series)},
+                              data: {Serialize(Series)},
                               type: 'line'
                             }}
                           ]

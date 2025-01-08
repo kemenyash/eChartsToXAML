@@ -91,14 +91,14 @@ namespace eChartsV5.Line
                       xAxis: {{
                         type: 'category',
                         boundaryGap: {BoundaryGap.ToString().ToLower()},
-                        data: {JsonSerializer.Serialize(XAxis)}
+                        data: {Serialize(XAxis)}
                       }},
                       yAxis: {{
                         type: 'value'
                       }},
                       series: [
                         {{
-                          data: {JsonSerializer.Serialize(Series)},
+                          data: {Serialize(Series)},
                           type: 'line',
                           areaStyle: {{}}
                         }}

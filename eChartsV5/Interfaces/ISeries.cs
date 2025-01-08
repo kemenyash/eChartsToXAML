@@ -15,6 +15,8 @@ namespace eChartsV5.Interfaces
         string Type { get; set; }
         [JsonPropertyName("stack")]
         string StackValue { get; set; }
+        [JsonPropertyName("emphasis")]
+        public IEmphasis Emphasis { get; set; }
         [JsonPropertyName("data")]
         IEnumerable<int> Data {  get; set; }
     }

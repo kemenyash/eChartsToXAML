@@ -13,6 +13,8 @@ using System.IO;
 using System.Reflection;
 using eChartsV5.Line;
 using System.ComponentModel;
+using System.Text.Json.Serialization;
+using System.Text.Json;
 
 namespace eChartsV5
 {
@@ -20,6 +22,7 @@ namespace eChartsV5
     {
         #region Fields
         protected WebView2 basicContainer;
+        protected JsonSerializerOptions jsonSerializeOptions;
         #endregion
 
         #region Parent properties
@@ -68,6 +71,10 @@ namespace eChartsV5
 
         public eChartsControl()
         {
+            jsonSerializeOptions = new JsonSerializerOptions
+            {
+                DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+            };
             ContainerHeight = 300;
             ContainerWidth = 700;
         }
@@ -202,6 +209,10 @@ namespace eChartsV5
                 Path = new PropertyPath("ActualHeight"),
                 Mode = BindingMode.OneWay
             });
+        }
+        protected string Serialize(object data)
+        {
+            return JsonSerializer.Serialize(data, jsonSerializeOptions);
         }
     }
 }

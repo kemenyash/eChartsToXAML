@@ -13,5 +13,6 @@ namespace Tests.Models
         public string Type { get; set; }
         public string StackValue { get; set; }
         public IEnumerable<int> Data { get; set; }
+        public IEmphasis Emphasis { get; set; }
     }
 }

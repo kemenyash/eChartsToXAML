@@ -53,4 +53,16 @@
         </Setter>
     </Style>
 
+
+    <Style TargetType="{x:Type line:StackedAreaChart}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type line:StackedAreaChart}">
+                    <Grid>
+                        <wpf:WebView2 x:Name="PART_WebView" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

@@ -108,7 +108,7 @@ namespace eChartsV5.Line
                     trigger: 'axis'
                   }},
                   legend: {{
-                    data: {JsonSerializer.Serialize(Legend)}
+                    data: {Serialize(Legend)}
                   }},
                   grid: {{
                     left: '3%',
@@ -124,12 +124,12 @@ namespace eChartsV5.Line
                   xAxis: {{
                     type: 'category',
                     boundaryGap: false,
-                    data: {JsonSerializer.Serialize(XAxis)}
+                    data: {Serialize(XAxis)}
                   }},
                   yAxis: {{
                     type: 'value'
                   }},
-                  series: {JsonSerializer.Serialize(Series)}
+                  series: {Serialize(Series)}
                 }}";
         }
 
