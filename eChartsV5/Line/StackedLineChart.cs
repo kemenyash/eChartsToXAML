@@ -1,6 +1,7 @@
 ﻿using eChartsV5.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
@@ -52,10 +53,10 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(string[]), typeof(StackedLineChart));
-        public string[] XAxis
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedLineChart));
+        public ObservableCollection<string> XAxis
         {
-            get => (string[])GetValue(XAxisData);
+            get => (ObservableCollection<string>)GetValue(XAxisData);
             set => SetValue(XAxisData, value);
         }
 
@@ -68,14 +69,6 @@ namespace eChartsV5.Line
             set => SetValue(BoundaryGapData, value);
         }
 
-        public static readonly DependencyProperty LegendData =
-            DependencyProperty.Register(" Legend", typeof(string[]), typeof(StackedLineChart));
-        public string[] Legend
-        {
-            get => (string[])GetValue(LegendData);
-            set => SetValue (LegendData, value);
-        }
-
         public static readonly DependencyProperty TitleData =
                 DependencyProperty.Register("Title", typeof(string), typeof(StackedLineChart));
         public string Title
@@ -85,23 +78,26 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(IEnumerable<ISeries>), typeof(StackedLineChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedLineChart));
 
-        public IEnumerable<ISeries> Series
+        public ObservableCollection<ISeries> Series
         {
-            get => (IEnumerable<ISeries>)GetValue(SeriesData);
-            set => SetValue(SeriesData, value);
+            get => (ObservableCollection<ISeries>)GetValue(SeriesData);
+            set
+            {
+                SetValue(SeriesData, value);
+                Legend = new ObservableCollection<string>(Series.Select(x => x.Name));
+            }
         }
+
+        public ObservableCollection<string> Legend { get; set; }
 
         #endregion
         static StackedLineChart()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(StackedLineChart), new FrameworkPropertyMetadata(typeof(StackedLineChart)));
         }
-        protected override void Initialization()
-        {
-            
-        }
+
         protected override string GetOption()
         {
           return @$"{{

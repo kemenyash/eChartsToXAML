@@ -8,8 +8,10 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tests.ViewModels"
     Title="MainWindow"
-    Width="800"
-    Height="850"
+    Width="1400"
+    Height="800"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
     <Window.DataContext>
@@ -60,6 +62,7 @@
 
         <UserControl
             Grid.Column="1"
+            VerticalAlignment="Center"
             Background="#f3f4fa"
             Content="{Binding CurrentCharts}" />
 

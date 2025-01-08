@@ -12,12 +12,15 @@ using System.Windows.Shapes;
 using System.IO;
 using System.Reflection;
 using eChartsV5.Line;
+using System.ComponentModel;
 
 namespace eChartsV5
 {
     public abstract class eChartsControl : Control
     {
-        private WebView2 basicContainer;
+        #region Fields
+        protected WebView2 basicContainer;
+        #endregion
 
         #region Parent properties
         public static readonly DependencyProperty ContainerWidthData =
@@ -28,7 +31,7 @@ namespace eChartsV5
             set
             {
                 SetValue(ContainerWidthData, value);
-                Width = value;
+                Width = value + 10;
                 _ = basicContainer?.ExecuteScriptAsync($"updateContainerSize({ContainerWidth}, {ContainerHeight})");
             }
         }
@@ -41,14 +44,18 @@ namespace eChartsV5
             set
             {
                 SetValue(ContainerHeightData, value);
-                Height = value;
+                Height = value + 10;
                 _ = basicContainer?.ExecuteScriptAsync($"updateContainerSize({ContainerWidth}, {ContainerHeight})");
             }
         }
+
+        public static readonly DependencyProperty IsEnableScrollData =
+            DependencyProperty.Register("EnableScrollData", typeof(bool), typeof(BasicLineChart));
+
+
         #endregion
 
         #region Contract members
-        protected abstract void Initialization();
         protected abstract string GetOption();
         #endregion
 
@@ -63,18 +70,25 @@ namespace eChartsV5
         {
             ContainerHeight = 300;
             ContainerWidth = 700;
-            Initialization();
         }
         #endregion
 
         #region JS functions
+
+        protected string UpdateOverflowForBody()
+        {
+            return $@"function toggleBodyOverflow(value) {{
+                            const body = document.body;
+                            body.style.overflow = value;
+                        }}";
+        }
         protected string UpdateActualContainerSizeFunction()
         {
             return $@"function updateContainerSize(containerWidth, containerHeight) {{
                     var container = document.getElementById(""main"");
                     container.style.width = containerWidth + ""px""; 
                     container.style.height = containerHeight + ""px"";
-                    eChart.resize()
+                    eChart.resize();
                 }}";
         }
         protected string HexToRgbaConverterFunction()
@@ -102,6 +116,33 @@ namespace eChartsV5
                     }}
                 }}";
         }
+        protected string GraphHtml()
+        {
+            var componentJs = GetEmbeddedResourceContent($"Static.js.eCharts.js");
+            var hexToRgbaConverter = HexToRgbaConverterFunction();
+            var containerUpdater = UpdateActualContainerSizeFunction();
+
+            return $@"<!DOCTYPE html>
+                            <html>
+                              <head>
+                                <meta charset=""utf-8"" />
+                                <script>
+                                    {componentJs} 
+                                    {hexToRgbaConverter}
+                                    {containerUpdater}
+                                </script>
+                              </head>
+                    <body style=""overflow: hidden;"">
+                        <div id=""main"" style=""width: {ContainerWidth}px;height:{ContainerHeight}px;""></div>
+                        <script>
+
+                          var eChart = echarts.init(document.getElementById('main'));
+                          var option = {GetOption()};
+                          eChart.setOption(option);
+                        </script>
+                      </body>
+                            </html>";
+        }
         #endregion
 
         public override void OnApplyTemplate()
@@ -120,32 +161,9 @@ namespace eChartsV5
             if (basicContainer == null)
                 return;
 
-            var componentJs = GetEmbeddedResourceContent($"Static.js.eCharts.js");
-            var hexToRgbaConverter = HexToRgbaConverterFunction();
-            var containerUpdater = UpdateActualContainerSizeFunction();
-
             await basicContainer.EnsureCoreWebView2Async();
 
-            string graphHtml = $@"<!DOCTYPE html>
-                            <html>
-                              <head>
-                                <meta charset=""utf-8"" />
-                                <script>
-                                    {componentJs} 
-                                    {hexToRgbaConverter}
-                                    {containerUpdater}
-                                </script>
-                              </head>
-                    <body>
-                        <div id=""main"" style=""width: {ContainerWidth}px;height:{ContainerHeight}px;""></div>
-                        <script>
-
-                          var eChart = echarts.init(document.getElementById('main'));
-                          var option = {GetOption()};
-                          eChart.setOption(option);
-                        </script>
-                      </body>
-                            </html>";
+            string graphHtml = GraphHtml(); ;
 
             basicContainer.NavigateToString(graphHtml);
         }

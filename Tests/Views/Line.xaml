@@ -6,32 +6,55 @@
     xmlns:line="clr-namespace:eChartsV5.Line;assembly=eChartsV5"
     xmlns:local="clr-namespace:Tests.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
+    xmlns:vm="clr-namespace:Tests.ViewModels"
     mc:Ignorable="d">
-    <WrapPanel>
 
-        <WrapPanel.Resources>
-            <Style TargetType="{x:Type StackPanel}">
-                <Setter Property="Margin" Value="20,0" />
-            </Style>
-        </WrapPanel.Resources>
+    <UserControl.DataContext>
+        <vm:LineViewModel />
+    </UserControl.DataContext>
 
-        <StackPanel>
-            <line:SmoothedLineChart ContainerHeight="350" ContainerWidth="600" />
-        </StackPanel>
+    <ScrollViewer Height="750">
+        <WrapPanel>
 
-        <StackPanel>
-            <line:StackedLineChart ContainerHeight="350" ContainerWidth="600" />
-        </StackPanel>
+            <WrapPanel.Resources>
+                <Style TargetType="{x:Type StackPanel}">
+                    <Setter Property="Margin" Value="20,0" />
+                </Style>
+            </WrapPanel.Resources>
 
 
-        <StackPanel>
-            <line:BasicAreaChart ContainerHeight="350" ContainerWidth="600" />
-        </StackPanel>
+            <StackPanel>
+                <line:BasicLineChart
+                    ContainerHeight="350"
+                    ContainerWidth="600"
+                    Series="{Binding BasicAreaChartSeries}"
+                    XAxis="{Binding Week}" />
+            </StackPanel>
 
-        <StackPanel>
-            <line:BasicLineChart ContainerHeight="350" ContainerWidth="600" />
-        </StackPanel>
-    </WrapPanel>
+            <StackPanel>
+                <line:SmoothedLineChart
+                    ContainerHeight="350"
+                    ContainerWidth="600"
+                    Series="{Binding SmoothedLineChartSeries}"
+                    XAxis="{Binding Week}" />
+            </StackPanel>
+
+            <StackPanel>
+                <line:BasicAreaChart
+                    ContainerHeight="350"
+                    ContainerWidth="600"
+                    Series="{Binding BasicLineChartSeries}"
+                    XAxis="{Binding Week}" />
+            </StackPanel>
+
+            <StackPanel>
+                <line:StackedLineChart
+                    ContainerHeight="350"
+                    ContainerWidth="600"
+                    Series="{Binding StackedLineChartSeries}"
+                    XAxis="{Binding Week}" />
+            </StackPanel>
+
+        </WrapPanel>
+    </ScrollViewer>
 </UserControl>

@@ -11,8 +11,10 @@ namespace eChartsV5.Interfaces
     {
         [JsonPropertyName("name")]
         string Name { get; set; }
+        [JsonPropertyName("type")]
+        string Type { get; set; }
         [JsonPropertyName("stack")]
-        string Stack { get; set; }
+        string StackValue { get; set; }
         [JsonPropertyName("data")]
         IEnumerable<int> Data {  get; set; }
     }

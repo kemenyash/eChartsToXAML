@@ -1,0 +1,17 @@
+﻿using eChartsV5.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Tests.Models
+{
+    public class Series : ISeries
+    {
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public string StackValue { get; set; }
+        public IEnumerable<int> Data { get; set; }
+    }
+}

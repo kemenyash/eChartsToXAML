@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
@@ -51,19 +52,19 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(string[]), typeof(BasicLineChart));
-        public string[] XAxis
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(BasicLineChart));
+        public ObservableCollection<string> XAxis
         {
-            get => (string[])GetValue(XAxisData);
+            get => (ObservableCollection<string>)GetValue(XAxisData);
             set => SetValue(XAxisData, value);
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(int[]), typeof(BasicLineChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(BasicLineChart));
 
-        public int[] Series
+        public ObservableCollection<int> Series
         {
-            get => (int[])GetValue(SeriesData);
+            get => (ObservableCollection<int>)GetValue(SeriesData);
             set => SetValue(SeriesData, value);
         }
 
@@ -74,11 +75,6 @@ namespace eChartsV5.Line
             DefaultStyleKeyProperty.OverrideMetadata(typeof(BasicLineChart), new FrameworkPropertyMetadata(typeof(BasicLineChart)));
         }
 
-        protected override void Initialization()
-        {
-            XAxis = new string[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
-            Series = new int[] { 150, 230, 224, 218, 135, 147, 260 };
-        }
         protected override string GetOption()
         {
             return $@"{{

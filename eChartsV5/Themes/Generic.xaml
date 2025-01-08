@@ -1,9 +1,9 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:wpf="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+    xmlns:line="clr-namespace:eChartsV5.Line"
     xmlns:local="clr-namespace:eChartsV5"
-    xmlns:line="clr-namespace:eChartsV5.Line">
+    xmlns:wpf="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf">
 
     <Style TargetType="{x:Type line:BasicLineChart}">
         <Setter Property="Template">
@@ -33,6 +33,18 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type line:BasicAreaChart}">
+                    <Grid>
+                        <wpf:WebView2 x:Name="PART_WebView" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type line:StackedLineChart}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type line:StackedLineChart}">
                     <Grid>
                         <wpf:WebView2 x:Name="PART_WebView" />
                     </Grid>

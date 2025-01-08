@@ -1,0 +1,120 @@
+﻿using eChartsV5.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Tests.Models;
+
+namespace Tests.ViewModels
+{
+    public class LineViewModel : ViewModelBase
+    {
+        #region Properties
+        private ObservableCollection<ISeries> stackedLineChartSeries;
+        public ObservableCollection<ISeries> StackedLineChartSeries
+        {
+            get => stackedLineChartSeries;
+            set
+            {
+                stackedLineChartSeries = value;
+                OnPropertyChanged(nameof(StackedLineChartSeries));
+            }
+        }
+
+        private ObservableCollection<int> smoothedLineChartSeries;
+        public ObservableCollection<int> SmoothedLineChartSeries
+        {
+            get => smoothedLineChartSeries;
+            set
+            {
+                smoothedLineChartSeries = value;
+                OnPropertyChanged(nameof(SmoothedLineChartSeries));
+            }
+        }
+
+        private ObservableCollection<int> basicLineChartSeries;
+        public ObservableCollection<int> BasicLineChartSeries
+        {
+            get => smoothedLineChartSeries;
+            set
+            {
+                basicLineChartSeries = value;
+                OnPropertyChanged(nameof(BasicLineChartSeries));
+            }
+        }
+
+        private ObservableCollection<string> week;
+        public ObservableCollection<string> Week
+        {
+            get => week;
+            set
+            {
+                week = value;
+                OnPropertyChanged(nameof(Week));
+            }
+        }
+
+        private ObservableCollection<int> basicAreaChartSeries;
+        public ObservableCollection<int> BasicAreaChartSeries
+        {
+            get => basicAreaChartSeries;
+            set
+            {
+                basicAreaChartSeries = value;
+                OnPropertyChanged(nameof(BasicAreaChartSeries));
+            }
+        }
+
+        #endregion
+
+        public LineViewModel() => Initialiozation();
+
+        private void Initialiozation()
+        {
+            Week = new ObservableCollection<string>(new string[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" });
+            StackedLineChartSeries = new ObservableCollection<ISeries>
+            {
+                new Series
+                {
+                    Name = "Email",
+                    Type = "line",
+                    StackValue = "Total",
+                    Data = new int[]{ 120, 132, 101, 134, 90, 230, 210 }
+                },
+                new Series
+                {
+                    Name = "Union Ads",
+                    Type = "line",
+                    StackValue = "Total",
+                    Data = new int[]{ 20, 182, 191, 234, 290, 330, 310 }
+                },
+                new Series
+                {
+                    Name = "Video Ads",
+                    Type = "line",
+                    StackValue = "Total",
+                    Data = new int[]{ 150, 232, 201, 154, 190, 330, 410 }
+                },
+                new Series
+                {
+                    Name = "Direct",
+                    Type = "line",
+                    StackValue = "Total",
+                    Data = new int[]{ 320, 332, 301, 334, 390, 330, 320 }
+                },
+                new Series
+                {
+                    Name = "Search engine",
+                    Type = "line",
+                    StackValue = "Total",
+                    Data = new int[]{ 820, 932, 901, 934, 1290, 1330, 1320 }
+                },
+            };
+            BasicLineChartSeries = new ObservableCollection<int>(new int[] { 150, 230, 224, 218, 135, 147, 260 });
+            SmoothedLineChartSeries = new ObservableCollection<int>(new int[] { 820, 932, 901, 934, 1290, 1330, 1320 });
+            BasicAreaChartSeries = new ObservableCollection<int>(new int[] { 820, 932, 901, 934, 1290, 1330, 1320 });
+        }
+    }
+}
