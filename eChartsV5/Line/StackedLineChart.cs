@@ -86,11 +86,8 @@ namespace eChartsV5.Line
             set
             {
                 SetValue(SeriesData, value);
-                Legend = new ObservableCollection<string>(Series.Select(x => x.Name));
             }
         }
-
-        public ObservableCollection<string> Legend { get; set; }
 
         #endregion
         static StackedLineChart()
@@ -100,7 +97,8 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-          return @$"{{
+          var legend = new ObservableCollection<string>(Series?.Select(x => x.Name) ?? new string[] { });
+            return @$"{{
                   title: {{
                     text: '{Title}'
                   }},
@@ -108,7 +106,7 @@ namespace eChartsV5.Line
                     trigger: 'axis'
                   }},
                   legend: {{
-                    data: {Serialize(Legend)}
+                    data: {Serialize(legend)}
                   }},
                   grid: {{
                     left: '3%',

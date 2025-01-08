@@ -19,5 +19,9 @@ namespace eChartsV5.Interfaces
         public IEmphasis Emphasis { get; set; }
         [JsonPropertyName("data")]
         IEnumerable<int> Data {  get; set; }
+        [JsonPropertyName("areaStyle")]
+        object AreaStyle {  get; set; }
+        [JsonPropertyName("label")]
+        public ILabel Label { get; set; }
     }
 }

@@ -55,6 +55,14 @@
                     XAxis="{Binding Week}" />
             </StackPanel>
 
+            <StackPanel>
+                <line:StackedAreaChart
+                    ContainerHeight="350"
+                    ContainerWidth="600"
+                    Series="{Binding StackedAreaChartSeries}"
+                    XAxis="{Binding Week}" />
+            </StackPanel>
+
         </WrapPanel>
     </ScrollViewer>
 </UserControl>

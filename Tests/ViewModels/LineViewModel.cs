@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using Tests.Models;
@@ -67,6 +68,17 @@ namespace Tests.ViewModels
             }
         }
 
+        private ObservableCollection<ISeries> stackedAreaChartSeries;
+        public ObservableCollection <ISeries> StackedAreaChartSeries
+        {
+            get => stackedAreaChartSeries;
+            set
+            {
+                stackedAreaChartSeries = value;
+                OnPropertyChanged(nameof(StackedAreaChartSeries));
+            }
+        }
+
         #endregion
 
         public LineViewModel() => Initialiozation();
@@ -115,6 +127,74 @@ namespace Tests.ViewModels
             BasicLineChartSeries = new ObservableCollection<int>(new int[] { 150, 230, 224, 218, 135, 147, 260 });
             SmoothedLineChartSeries = new ObservableCollection<int>(new int[] { 820, 932, 901, 934, 1290, 1330, 1320 });
             BasicAreaChartSeries = new ObservableCollection<int>(new int[] { 820, 932, 901, 934, 1290, 1330, 1320 });
+
+
+            StackedAreaChartSeries = new ObservableCollection<ISeries>
+            {
+                new Series
+                {
+                    Name = "Email",
+                    Type = "line",
+                    StackValue = "Total",
+                    AreaStyle = new object(),
+                    Data = new int[]{ 120, 132, 101, 134, 90, 230, 210 },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    }
+                },
+                new Series
+                {
+                    Name = "Union Ads",
+                    Type = "line",
+                    AreaStyle = new object(),
+                    StackValue = "Total",
+                    Data = new int[]{ 20, 182, 191, 234, 290, 330, 310 }
+                },
+                new Series
+                {
+                    Name = "Video Ads",
+                    Type = "line",
+                    AreaStyle = new object(),
+                    StackValue = "Total",
+                    Data = new int[]{ 150, 232, 201, 154, 190, 330, 410 },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    }
+                },
+                new Series
+                {
+                    Name = "Direct",
+                    Type = "line",
+                    AreaStyle = new object(),
+                    StackValue = "Total",
+                    Data = new int[]{ 320, 332, 301, 334, 390, 330, 320 },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    }
+                },
+                new Series
+                {
+                    Name = "Search engine",
+                    Type = "line",
+                    StackValue = "Total",
+                    AreaStyle = new object(),
+                    
+                    Data = new int[]{ 820, 932, 901, 934, 1290, 1330, 1320 },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Label = new Label
+                    {
+                        Position = "top",
+                        Show = true
+                    }
+                    
+                },
+            };
         }
     }
 }

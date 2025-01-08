@@ -1,4 +1,5 @@
-﻿using System;
+﻿using eChartsV5.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -45,13 +46,13 @@ namespace eChartsV5.Line
     ///     <MyNamespace:StackedAreaChart/>
     ///
     /// </summary>
-    public class StackedAreaChart : Control
+    public class StackedAreaChart : eChartsControl
     {
 
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(string[]), typeof(BasicAreaChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedAreaChart));
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -59,24 +60,26 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(BasicAreaChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedAreaChart));
 
-        public ObservableCollection<int> Series
+        public ObservableCollection<ISeries> Series
         {
-            get => (ObservableCollection<int>)GetValue(SeriesData);
+            get => (ObservableCollection<ISeries>)GetValue(SeriesData);
             set
             {
                 SetValue(SeriesData, value);
             }
         }
 
-        public static readonly DependencyProperty BoundaryGapData =
-            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(BasicAreaChart));
-        public bool BoundaryGap
+
+        public static readonly DependencyProperty TitleData =
+            DependencyProperty.Register("Title", typeof(string), typeof(StackedAreaChart));
+        public string Title
         {
-            get => (bool)GetValue(BoundaryGapData);
-            set => SetValue(BoundaryGapData, value);
+            get => (string)GetValue(TitleData);
+            set => SetValue(TitleData, value);
         }
+
 
         #endregion
 
@@ -84,6 +87,52 @@ namespace eChartsV5.Line
         static StackedAreaChart()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(StackedAreaChart), new FrameworkPropertyMetadata(typeof(StackedAreaChart)));
+        }
+
+        protected override string GetOption()
+        {
+            var legend = new ObservableCollection<string>(Series?.Select(x => x.Name) ?? new string[] {});
+            return $@"{{
+                  title: {{
+                    text: '{Title}'
+                  }},
+                  tooltip: {{
+                    trigger: 'axis',
+                    axisPointer: {{
+                      type: 'cross',
+                      label: {{
+                        backgroundColor: '#6a7985'
+                      }}
+                    }}
+                  }},
+                  legend: {{
+                    data: { Serialize(legend) }
+                  }},
+                  toolbox: {{
+                    feature: {{
+                      saveAsImage: {{}}
+                    }}
+                  }},
+                  grid: {{
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                  }},
+                  xAxis: [
+                    {{
+                      type: 'category',
+                      boundaryGap: false,
+                      data: {Serialize(XAxis)}
+                    }}
+                  ],
+                  yAxis: [
+                    {{
+                      type: 'value'
+                    }}
+                  ],
+                  series: {Serialize(Series)}
+                }}";
         }
     }
 }

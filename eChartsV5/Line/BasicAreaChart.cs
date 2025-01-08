@@ -52,7 +52,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(string[]), typeof(BasicAreaChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(BasicAreaChart));
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);

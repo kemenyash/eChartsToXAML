@@ -128,6 +128,7 @@ namespace eChartsV5
             var componentJs = GetEmbeddedResourceContent($"Static.js.eCharts.js");
             var hexToRgbaConverter = HexToRgbaConverterFunction();
             var containerUpdater = UpdateActualContainerSizeFunction();
+            var option = GetOption();
 
             return $@"<!DOCTYPE html>
                             <html>
@@ -144,7 +145,7 @@ namespace eChartsV5
                         <script>
 
                           var eChart = echarts.init(document.getElementById('main'));
-                          var option = {GetOption()};
+                          var option = {option};
                           eChart.setOption(option);
                         </script>
                       </body>
