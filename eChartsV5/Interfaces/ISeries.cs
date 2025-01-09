@@ -23,12 +23,16 @@ namespace eChartsV5.Interfaces
         [JsonPropertyName("areaStyle")]
         object AreaStyle {  get; set; }
         [JsonPropertyName("label")]
-        public ILabel Label { get; set; }
+        ILabel Label { get; set; }
         [JsonPropertyName("smooth")]
-        public bool Smooth { get; set; }
+        bool Smooth { get; set; }
         [JsonPropertyName("lineStyle")]
-        public ILineStyle LineStyle { get; set; }
+        IProperties LineStyle { get; set; }
         [JsonPropertyName("showSymbol")]
-        public bool ShowSymbol { get; set; }
+        bool ShowSymbol { get; set; }
+        [JsonPropertyName("symbolSize")]
+        int SymbolSize { get; set; }
+        [JsonPropertyName("endLabel")]
+        IProperties EndLabel { get; set; }
     }
 }

@@ -21,6 +21,7 @@ namespace eChartsV5
     public abstract class eChartsControl : Control
     {
         #region Fields
+        protected static string eChartsCore;
         protected WebView2 basicContainer;
         protected JsonSerializerOptions jsonSerializeOptions;
         #endregion
@@ -67,6 +68,7 @@ namespace eChartsV5
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(eChartsControl),
                 new FrameworkPropertyMetadata(typeof(eChartsControl)));
+            eChartsCore = GetEmbeddedResourceContent($"Static.js.eCharts.js");
         }
 
         public eChartsControl()
@@ -125,7 +127,6 @@ namespace eChartsV5
         }
         protected string GraphHtml()
         {
-            var componentJs = GetEmbeddedResourceContent($"Static.js.eCharts.js");
             var hexToRgbaConverter = HexToRgbaConverterFunction();
             var containerUpdater = UpdateActualContainerSizeFunction();
             var option = GetOption();
@@ -135,9 +136,7 @@ namespace eChartsV5
                               <head>
                                 <meta charset=""utf-8"" />
                                 <script>
-                                    {componentJs} 
-                                    {hexToRgbaConverter}
-                                    {containerUpdater}
+                                    {JSInject()}
                                 </script>
                               </head>
                     <body style=""overflow: hidden;"">
@@ -164,6 +163,16 @@ namespace eChartsV5
                 BindWebViewSize();
             }
         }
+
+        protected virtual string JSInject()
+        {
+            var hexToRgbaConverter = HexToRgbaConverterFunction();
+            var containerUpdater = UpdateActualContainerSizeFunction();
+            var option = GetOption();
+
+            return $"{eChartsCore} {hexToRgbaConverter} {containerUpdater}";
+        }
+
         private async void InitializeWebView()
         {
             if (basicContainer == null)
@@ -175,7 +184,7 @@ namespace eChartsV5
 
             basicContainer.NavigateToString(graphHtml);
         }
-        private string GetEmbeddedResourceContent(string resourceName)
+        private static string GetEmbeddedResourceContent(string resourceName)
         {
             string fullResourceName = $"{Assembly.GetExecutingAssembly().GetName().Name}.{resourceName}";
 
@@ -211,8 +220,12 @@ namespace eChartsV5
                 Mode = BindingMode.OneWay
             });
         }
-        protected string Serialize(object data)
+        protected string Serialize(object data, JsonSerializerOptions customOptions = null)
         {
+            if(customOptions != null)
+            {
+                return JsonSerializer.Serialize(data, customOptions);
+            }
             return JsonSerializer.Serialize(data, jsonSerializeOptions);
         }
     }

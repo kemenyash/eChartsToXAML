@@ -90,6 +90,17 @@ namespace Tests.ViewModels
             }
         }
 
+        private ObservableCollection<IBumpRanking> bumpRankings;
+        public ObservableCollection<IBumpRanking> BumpRankings
+        {
+            get => bumpRankings;
+            set
+            {
+                bumpRankings = value;
+                OnPropertyChanged(nameof(BumpRankings));
+            }
+        }
+
         #endregion
 
         public LineViewModel() => Initialiozation();
@@ -214,11 +225,11 @@ namespace Tests.ViewModels
                     Type = "line",
                     StackValue = "Total",
                     Smooth = true,
-                    LineStyle = new LineStyle
+                    LineStyle = new Properties
                     {
                         Width = 0
                     },
-                    ShowSymbol = false,
+
                     AreaStyle = new AreaGradientStyle
                     {
                         Opacity = 0.8,
@@ -226,15 +237,15 @@ namespace Tests.ViewModels
                         Y0 = 0,
                         X1 = 0,
                         Y1 = 1,
-                        GradientProps = new GradientProperties[]
+                        GradientProps = new Properties[]
                         {
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 0,
                                 Color = "rgb(128, 255, 165)"
                             },
 
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 1,
                                 Color = "rgb(1, 191, 236)"
@@ -254,11 +265,11 @@ namespace Tests.ViewModels
                     Type = "line",
                     StackValue = "Total",
                     Smooth = true,
-                    LineStyle = new LineStyle
+                    LineStyle = new Properties
                     {
                         Width = 0
                     },
-                    ShowSymbol = false,
+
                     AreaStyle = new AreaGradientStyle
                     {
                         Opacity = 0.8,
@@ -266,15 +277,15 @@ namespace Tests.ViewModels
                         Y0 = 0,
                         X1 = 0,
                         Y1 = 1,
-                        GradientProps = new GradientProperties[]
+                        GradientProps = new Properties[]
                         {
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 0,
                                 Color = "rgb(0, 221, 255)"
                             },
 
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 1,
                                 Color = "rgb(77, 119, 255)"
@@ -294,11 +305,11 @@ namespace Tests.ViewModels
                     Type = "line",
                     StackValue = "Total",
                     Smooth = true,
-                    LineStyle = new LineStyle
+                    LineStyle = new Properties
                     {
                         Width = 0
                     },
-                    ShowSymbol = false,
+
                     AreaStyle = new AreaGradientStyle
                     {
                         Opacity = 0.8,
@@ -306,15 +317,15 @@ namespace Tests.ViewModels
                         Y0 = 0,
                         X1 = 0,
                         Y1 = 1,
-                        GradientProps = new GradientProperties[]
+                        GradientProps = new Properties[]
                         {
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 0,
                                 Color = "rgb(55, 162, 255)"
                             },
 
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 1,
                                 Color = "rgb(116, 21, 219)"
@@ -334,11 +345,10 @@ namespace Tests.ViewModels
                     Type = "line",
                     StackValue = "Total",
                     Smooth = true,
-                    LineStyle = new LineStyle
+                    LineStyle = new Properties
                     {
                         Width = 0
                     },
-                    ShowSymbol = false,
                     AreaStyle = new AreaGradientStyle
                     {
                         Opacity = 0.8,
@@ -346,15 +356,15 @@ namespace Tests.ViewModels
                         Y0 = 0,
                         X1 = 0,
                         Y1 = 1,
-                        GradientProps = new GradientProperties[]
+                        GradientProps = new Properties[]
                         {
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 0,
                                 Color = "rgb(255, 0, 135)"
                             },
 
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 1,
                                 Color = "rgb(135, 0, 157)"
@@ -374,11 +384,11 @@ namespace Tests.ViewModels
                     Type = "line",
                     StackValue = "Total",
                     Smooth = true,
-                    LineStyle = new LineStyle
+                    LineStyle = new Properties
                     {
                         Width = 0
                     },
-                    ShowSymbol = false,
+
                     AreaStyle = new AreaGradientStyle
                     {
                         Opacity = 0.8,
@@ -386,15 +396,15 @@ namespace Tests.ViewModels
                         Y0 = 0,
                         X1 = 0,
                         Y1 = 1,
-                        GradientProps = new GradientProperties[]
+                        GradientProps = new Properties[]
                         {
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 0,
                                 Color = "rgb(255, 191, 0)"
                             },
 
-                            new GradientProperties
+                            new Properties
                             {
                                 Offset = 1,
                                 Color = "rgb(224, 62, 76)"
@@ -407,6 +417,74 @@ namespace Tests.ViewModels
                     },
                     Data = new int[]{ 220, 302, 181, 234, 210, 290, 150 }
                 }
+            };
+
+            BumpRankings = new ObservableCollection<IBumpRanking>()
+            {
+                new BumpRanking
+                {
+                    Name = "Orange",
+                    Year = 2001,
+                    Ranking = new int[] { 1, 2, 3, 4, 5, 6 }
+                },
+
+
+                new BumpRanking
+                {
+                    Name = "Tomato",
+                    Year = 2002,
+                    Ranking = new int[] { 2, 3, 1, 5, 4, 6 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Apple",
+                    Year = 2003,
+                    Ranking = new int[] { 3, 1, 2, 6, 5, 4 }
+                },
+
+
+                new BumpRanking
+                {
+                    Name = "Sakana",
+                    Year = 2004,
+                    Ranking = new int[] { 4, 5, 6, 1, 2, 3 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Banana",
+                    Year = 2005,
+                    Ranking = new int[] { 5, 4, 6, 3, 1, 2 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Iwashi",
+                    Year = 2006,
+                    Ranking = new int[] { 6, 1, 5, 2, 4, 3 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Snappy Fish",
+                    Year = 2004,
+                    Ranking = new int[] { 2, 5, 1, 3, 6, 4 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Lemon",
+                    Year = 2003,
+                    Ranking = new int[] { 3, 6, 4, 2, 1, 5 }
+                },
+
+                new BumpRanking
+                {
+                    Name = "Pasta",
+                    Year = 2001,
+                    Ranking = new int[] { 4, 2, 5, 6, 3, 1 }
+                },
             };
         }
     }

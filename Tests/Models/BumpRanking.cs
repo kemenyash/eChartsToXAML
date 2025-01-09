@@ -7,9 +7,10 @@ using System.Threading.Tasks;
 
 namespace Tests.Models
 {
-    public class GradientProperties : IGradientPropeties
+    public class BumpRanking : IBumpRanking
     {
-        public int Offset { get; set; }
-        public string Color { get; set; }
+        public string Name { get; set; }
+        public int Year { get; set; }
+        public int[] Ranking { get; set; }
     }
 }

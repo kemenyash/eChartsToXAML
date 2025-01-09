@@ -14,7 +14,7 @@ namespace eChartsV5.Interfaces
         int X1 { get; set; }
         int Y1 { get; set; }
         double Opacity { get; set; }
-        IGradientPropeties[] GradientProps { get; set; }
+        IProperties[] GradientProps { get; set; }
 
     }
 }

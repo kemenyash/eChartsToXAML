@@ -18,7 +18,9 @@ namespace Tests.Models
         public object AreaStyle { get; set; }
         public IAreaGradientStyle AreaGradientStyle { get; set; }
         public bool Smooth { get; set; }
-        public ILineStyle LineStyle { get; set; }
         public bool ShowSymbol { get; set; }
+        public int SymbolSize { get; set; }
+        public IProperties EndLabel { get; set; }
+        public IProperties LineStyle { get; set; }
     }
 }
