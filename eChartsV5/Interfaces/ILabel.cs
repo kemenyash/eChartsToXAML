@@ -13,5 +13,6 @@ namespace eChartsV5.Interfaces
         public bool Show { get; set; }
         [JsonPropertyName("position")]
         public string Position { get; set; }
+
     }
 }

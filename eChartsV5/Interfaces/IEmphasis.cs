@@ -10,6 +10,6 @@ namespace eChartsV5.Interfaces
     public interface IEmphasis
     {
         [JsonPropertyName("focus")]
-        public string Focus { get; set; }
+        string Focus { get; set; }
     }
 }

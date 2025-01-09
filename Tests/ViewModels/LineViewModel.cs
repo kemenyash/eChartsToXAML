@@ -79,6 +79,17 @@ namespace Tests.ViewModels
             }
         }
 
+        private ObservableCollection<ISeries> gradientStackedAreaChartSeeries;
+        public ObservableCollection<ISeries> GradientStackedAreaChartSeries
+        {
+            get => gradientStackedAreaChartSeeries;
+            set
+            {
+                gradientStackedAreaChartSeeries = value;
+                OnPropertyChanged(nameof(GradientStackedAreaChartSeries));
+            }
+        }
+
         #endregion
 
         public LineViewModel() => Initialiozation();
@@ -194,6 +205,208 @@ namespace Tests.ViewModels
                     }
                     
                 },
+            };
+            GradientStackedAreaChartSeries = new ObservableCollection<ISeries>
+            {
+                new Series
+                {
+                    Name = "Line 1",
+                    Type = "line",
+                    StackValue = "Total",
+                    Smooth = true,
+                    LineStyle = new LineStyle
+                    {
+                        Width = 0
+                    },
+                    ShowSymbol = false,
+                    AreaStyle = new AreaGradientStyle
+                    {
+                        Opacity = 0.8,
+                        X0 = 0,
+                        Y0 = 0,
+                        X1 = 0,
+                        Y1 = 1,
+                        GradientProps = new GradientProperties[]
+                        {
+                            new GradientProperties
+                            {
+                                Offset = 0,
+                                Color = "rgb(128, 255, 165)"
+                            },
+
+                            new GradientProperties
+                            {
+                                Offset = 1,
+                                Color = "rgb(1, 191, 236)"
+                            }
+                        }
+                    },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Data = new int[]{ 140, 232, 101, 264, 90, 340, 250 }
+                },
+
+                new Series
+                {
+                    Name = "Line 2",
+                    Type = "line",
+                    StackValue = "Total",
+                    Smooth = true,
+                    LineStyle = new LineStyle
+                    {
+                        Width = 0
+                    },
+                    ShowSymbol = false,
+                    AreaStyle = new AreaGradientStyle
+                    {
+                        Opacity = 0.8,
+                        X0 = 0,
+                        Y0 = 0,
+                        X1 = 0,
+                        Y1 = 1,
+                        GradientProps = new GradientProperties[]
+                        {
+                            new GradientProperties
+                            {
+                                Offset = 0,
+                                Color = "rgb(0, 221, 255)"
+                            },
+
+                            new GradientProperties
+                            {
+                                Offset = 1,
+                                Color = "rgb(77, 119, 255)"
+                            }
+                        }
+                    },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Data = new int[]{ 120, 282, 111, 234, 220, 340, 310 }
+                },
+
+                new Series
+                {
+                    Name = "Line 3",
+                    Type = "line",
+                    StackValue = "Total",
+                    Smooth = true,
+                    LineStyle = new LineStyle
+                    {
+                        Width = 0
+                    },
+                    ShowSymbol = false,
+                    AreaStyle = new AreaGradientStyle
+                    {
+                        Opacity = 0.8,
+                        X0 = 0,
+                        Y0 = 0,
+                        X1 = 0,
+                        Y1 = 1,
+                        GradientProps = new GradientProperties[]
+                        {
+                            new GradientProperties
+                            {
+                                Offset = 0,
+                                Color = "rgb(55, 162, 255)"
+                            },
+
+                            new GradientProperties
+                            {
+                                Offset = 1,
+                                Color = "rgb(116, 21, 219)"
+                            }
+                        }
+                    },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Data = new int[]{ 320, 132, 201, 334, 190, 130, 220 }
+                },
+
+                new Series
+                {
+                    Name = "Line 3",
+                    Type = "line",
+                    StackValue = "Total",
+                    Smooth = true,
+                    LineStyle = new LineStyle
+                    {
+                        Width = 0
+                    },
+                    ShowSymbol = false,
+                    AreaStyle = new AreaGradientStyle
+                    {
+                        Opacity = 0.8,
+                        X0 = 0,
+                        Y0 = 0,
+                        X1 = 0,
+                        Y1 = 1,
+                        GradientProps = new GradientProperties[]
+                        {
+                            new GradientProperties
+                            {
+                                Offset = 0,
+                                Color = "rgb(255, 0, 135)"
+                            },
+
+                            new GradientProperties
+                            {
+                                Offset = 1,
+                                Color = "rgb(135, 0, 157)"
+                            }
+                        }
+                    },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Data = new int[]{ 220, 402, 231, 134, 190, 230, 120 }
+                },
+
+                new Series
+                {
+                    Name = "Line 4",
+                    Type = "line",
+                    StackValue = "Total",
+                    Smooth = true,
+                    LineStyle = new LineStyle
+                    {
+                        Width = 0
+                    },
+                    ShowSymbol = false,
+                    AreaStyle = new AreaGradientStyle
+                    {
+                        Opacity = 0.8,
+                        X0 = 0,
+                        Y0 = 0,
+                        X1 = 0,
+                        Y1 = 1,
+                        GradientProps = new GradientProperties[]
+                        {
+                            new GradientProperties
+                            {
+                                Offset = 0,
+                                Color = "rgb(255, 191, 0)"
+                            },
+
+                            new GradientProperties
+                            {
+                                Offset = 1,
+                                Color = "rgb(224, 62, 76)"
+                            }
+                        }
+                    },
+                    Emphasis = new Emphasis
+                    {
+                        Focus = "series"
+                    },
+                    Data = new int[]{ 220, 302, 181, 234, 210, 290, 150 }
+                }
             };
         }
     }

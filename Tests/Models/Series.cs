@@ -16,5 +16,9 @@ namespace Tests.Models
         public IEmphasis Emphasis { get; set; }
         public ILabel Label { get; set; }
         public object AreaStyle { get; set; }
+        public IAreaGradientStyle AreaGradientStyle { get; set; }
+        public bool Smooth { get; set; }
+        public ILineStyle LineStyle { get; set; }
+        public bool ShowSymbol { get; set; }
     }
 }

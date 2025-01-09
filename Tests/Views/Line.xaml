@@ -63,6 +63,10 @@
                     XAxis="{Binding Week}" />
             </StackPanel>
 
+            <StackPanel>
+                <line:GradientStackedAreaChart Series="{Binding GradientStackedAreaChartSeries}" XAxis="{Binding Week}" />
+            </StackPanel>
+
         </WrapPanel>
     </ScrollViewer>
 </UserControl>

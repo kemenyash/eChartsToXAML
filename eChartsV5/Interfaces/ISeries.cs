@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Permissions;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
@@ -23,5 +24,11 @@ namespace eChartsV5.Interfaces
         object AreaStyle {  get; set; }
         [JsonPropertyName("label")]
         public ILabel Label { get; set; }
+        [JsonPropertyName("smooth")]
+        public bool Smooth { get; set; }
+        [JsonPropertyName("lineStyle")]
+        public ILineStyle LineStyle { get; set; }
+        [JsonPropertyName("showSymbol")]
+        public bool ShowSymbol { get; set; }
     }
 }
