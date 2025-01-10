@@ -22,5 +22,7 @@ namespace Tests.Models
         public int SymbolSize { get; set; }
         public IProperties EndLabel { get; set; }
         public IProperties LineStyle { get; set; }
+        public IProperties MarkPoint { get; set; }
+        public IProperties MarkLine { get; set; }
     }
 }

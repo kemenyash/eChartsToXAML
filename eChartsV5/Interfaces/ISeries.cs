@@ -34,5 +34,9 @@ namespace eChartsV5.Interfaces
         int SymbolSize { get; set; }
         [JsonPropertyName("endLabel")]
         IProperties EndLabel { get; set; }
+        [JsonPropertyName("markPoint")]
+        IProperties MarkPoint { get; set; }
+        [JsonPropertyName("markLine")]
+        IProperties MarkLine { get; set; }
     }
 }

@@ -25,53 +25,63 @@
 
             <StackPanel>
                 <line:BasicLineChart
-                    ContainerHeight="350"
-                    ContainerWidth="600"
+                    ContainerWidth="900"
                     Series="{Binding BasicAreaChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
                 <line:SmoothedLineChart
-                    ContainerHeight="350"
-                    ContainerWidth="600"
+                    ContainerWidth="900"
                     Series="{Binding SmoothedLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
                 <line:BasicAreaChart
-                    ContainerHeight="350"
-                    ContainerWidth="600"
+                    ContainerWidth="900"
                     Series="{Binding BasicLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
                 <line:StackedLineChart
-                    ContainerHeight="350"
-                    ContainerWidth="600"
+                    Title="Stacked Line Chart"
+                    ContainerWidth="900"
                     Series="{Binding StackedLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
                 <line:StackedAreaChart
-                    ContainerHeight="350"
-                    ContainerWidth="600"
+                    Title="Stacked Area Chart"
+                    ContainerWidth="900"
                     Series="{Binding StackedAreaChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:GradientStackedAreaChart Series="{Binding GradientStackedAreaChartSeries}" XAxis="{Binding Week}" />
+                <line:GradientStackedAreaChart
+                    Title="Gradient Stacked Area Chart"
+                    ContainerWidth="900"
+                    Series="{Binding GradientStackedAreaChartSeries}"
+                    XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
                 <line:BumpRankingChart
+                    Title="Bump Chart (Ranking)"
                     BumpRankings="{Binding BumpRankings}"
-                    ContainerHeight="450"
                     ContainerWidth="900" />
+            </StackPanel>
+
+            <StackPanel>
+                <line:TemperatureChangeChart
+                    Title="Temperature Change"
+                    ContainerWidth="900"
+                    Series="{Binding TemperatureChartSeries}"
+                    XAxis="{Binding TemperatureChartXAxis}"
+                    YAxis="{Binding TemperatureChartYAxis}" />
             </StackPanel>
 
         </WrapPanel>

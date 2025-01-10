@@ -18,7 +18,7 @@ namespace eChartsV5.Interfaces
         [JsonPropertyName("boundaryGap")]
         bool BoundaryGap { get; set; }
         [JsonPropertyName("data")]
-        int[] Data { get; set; }
+        object Data { get; set; }
         [JsonPropertyName("inverse")]
         bool Inverse { get; set; }
         [JsonPropertyName("interval")]

@@ -17,5 +17,11 @@ namespace Tests.Models
         public string Formatter { get; set; }
         public bool Show { get; set; }
         public int Distance { get; set; }
+        public object Data { get; set; }
+        public string Type { get; set; }
+        public string Name { get; set; }
+        public object Value { get; set; }
+        public object xAxis { get; set; }
+        public object yAxis { get; set; }
     }
 }

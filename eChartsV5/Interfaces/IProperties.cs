@@ -25,5 +25,17 @@ namespace eChartsV5.Interfaces
         bool Show { get; set; }
         [JsonPropertyName("distance")]
         int Distance { get; set; }
+        [JsonPropertyName("data")]
+        object Data { get; set; }
+        [JsonPropertyName("type")]
+        string Type { get; set; }
+        [JsonPropertyName("name")]
+        string Name { get; set; }
+        [JsonPropertyName("value")]
+        object Value { get; set; }
+        [JsonPropertyName("xAxis")]
+        object xAxis { get; set; }
+        [JsonPropertyName("yAxis")]
+        object yAxis { get; set; }
     }
 }

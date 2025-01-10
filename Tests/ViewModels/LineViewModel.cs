@@ -5,7 +5,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using Tests.Models;
 
 namespace Tests.ViewModels
@@ -98,6 +100,39 @@ namespace Tests.ViewModels
             {
                 bumpRankings = value;
                 OnPropertyChanged(nameof(BumpRankings));
+            }
+        }
+
+        private ObservableCollection<ISeries> temperatureChartSeries;
+        public ObservableCollection<ISeries> TemperatureChartSeries
+        {
+            get => temperatureChartSeries;
+            set
+            {
+                temperatureChartSeries = value;
+                OnPropertyChanged(nameof(TemperatureChartSeries));
+            }
+        }
+
+        private IAxis temperatureChartXAxis;
+        public IAxis TemperatureChartXAxis
+        {
+            get => temperatureChartXAxis;
+            set
+            {
+                temperatureChartXAxis = value;
+                OnPropertyChanged(nameof(TemperatureChartXAxis));
+            }
+        }
+
+        private IAxis temperatureChartYAxis;
+        public IAxis TemperatureChartYAxis
+        {
+            get => temperatureChartYAxis;
+            set
+            {
+                temperatureChartYAxis = value;
+                OnPropertyChanged(nameof(TemperatureChartYAxis));
             }
         }
 
@@ -484,6 +519,89 @@ namespace Tests.ViewModels
                     Name = "Pasta",
                     Year = 2001,
                     Ranking = new int[] { 4, 2, 5, 6, 3, 1 }
+                },
+            };
+
+            TemperatureChartXAxis = new Axis
+            {
+                Type = "category",
+                BoundaryGap = false,
+                Data = JsonSerializer.Serialize(Week),
+            };
+
+            TemperatureChartYAxis = new Axis
+            {
+                Type = "value",
+                AxisLabel = new Properties
+                {
+                    Formatter = "{value} °C"
+                }
+            };
+
+            TemperatureChartSeries = new ObservableCollection<ISeries>()
+            {
+                new Series
+                {
+                    Name = "Highest",
+                    Type = "line",
+                    Data =  new int[]{ 10, 11, 13, 11, 12, 12, 9 },
+                    MarkPoint = new Properties
+                    {
+                        Data = (IProperties[])
+                        [
+                            new Properties
+                            {
+                                Type = "max",
+                                Name = "Max"
+                            },
+
+                            new Properties
+                            {
+                                Type = "min",
+                                Name = "Min"
+                            }
+                        ]
+                    },
+                    MarkLine = new Properties
+                    {
+                        Data = (IProperties[])
+                        [
+                            new Properties
+                            {
+                                Type = "average",
+                                Name = "Avg"
+                            }
+                        ]
+                    }
+                },
+
+                new Series
+                {
+                    Name = "Lowest",
+                    Type = "line",
+                    Data =  new int[]{ 10, 11, 13, 11, 12, 12, 9 },
+                    MarkPoint = new Properties
+                    {
+                        Data = (IProperties[])
+                        [
+                            new Properties
+                            {
+                                Type = "min",
+                                Name = "Min"
+                            },
+                        ]
+                    },
+                    MarkLine = new Properties
+                    {
+                        Data = (IProperties[])
+                        [
+                            new Properties
+                            {
+                                Type = "average",
+                                Name = "Avg"
+                            }
+                        ]
+                    }
                 },
             };
         }

@@ -19,7 +19,7 @@
     </Window.DataContext>
 
     <Grid>
-        <Grid.ColumnDefinitions>
+        <!-- <Grid.ColumnDefinitions>
             <ColumnDefinition Width="20*" />
             <ColumnDefinition Width="80*" />
         </Grid.ColumnDefinitions>
@@ -57,14 +57,15 @@
                     </Setter>
                 </Style>
             </ListBox.Resources>
-        </ListBox>
+        </ListBox>-->
 
 
-        <UserControl
-            Grid.Column="1"
-            VerticalAlignment="Center"
-            Background="#f3f4fa"
-            Content="{Binding CurrentCharts}" />
+        <Grid Background="#f3f4fa">
+            <UserControl
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Content="{Binding CurrentCharts}" />
+        </Grid>
 
     </Grid>
 </Window>
