@@ -51,7 +51,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(SmoothedLineChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(SmoothedLineChart), OptionMetadata());
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -59,7 +59,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(SmoothedLineChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(SmoothedLineChart), OptionMetadata());
 
         public ObservableCollection<int> Series
         {
@@ -75,22 +75,12 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-            return @$"{{
-                    xAxis: {{
-                        type: 'category',
-                        data: {Serialize(XAxis)}
-                      }},
-                      yAxis: {{
-                        type: 'value'
-                      }},
-                      series: [
-                        {{
-                          data: {Serialize(Series)},
-                          type: 'line',
-                          smooth: true
-                        }}
-                      ]
-                     }}";
+            return Serialize(new
+            {
+                xAxis = new { type = "category", data = XAxis ?? [] },
+                yAxis = new { type = "value" },
+                series = new[] { new { type = "line", data = Series ?? [], smooth = true } }
+            });
         }
 
         

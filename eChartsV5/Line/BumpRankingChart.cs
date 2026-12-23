@@ -53,7 +53,7 @@ namespace eChartsV5.Line
 
         #region Properties
         public static readonly DependencyProperty TitleData =
-               DependencyProperty.Register("Title", typeof(string), typeof(BumpRankingChart));
+               DependencyProperty.Register("Title", typeof(string), typeof(BumpRankingChart), OptionMetadata());
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -61,7 +61,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty BumpRankingsData =
-               DependencyProperty.Register("BumpRankings", typeof(ObservableCollection<IBumpRanking>), typeof(BumpRankingChart));
+               DependencyProperty.Register("BumpRankings", typeof(ObservableCollection<IBumpRanking>), typeof(BumpRankingChart), OptionMetadata());
         public ObservableCollection<IBumpRanking> BumpRankings
         {
             get => (ObservableCollection<IBumpRanking>)GetValue(BumpRankingsData);
@@ -76,101 +76,44 @@ namespace eChartsV5.Line
 
         }
 
-        protected override string JSInject()
-        {
-            var baseJS = base.JSInject();
-            var rankingRates = BumpRankings.Select(x => x.Ranking).ToArray();
-            var years = BumpRankings.Select(x => x.Year).Distinct().ToArray();
-            var names = BumpRankings.Select(x => x.Name).ToArray();
-
-            return @$"{baseJS}
-             const createChartOption = (names, years, rankings) => {{
-
-                              if (rankings.length !== names.length) {{
-                                throw new Error(""Rankings data length must match the number of names."");
-                              }}
-  
-                              const generateSeriesList = () => {{
-                                const seriesList = [];
-                                names.forEach((name, index) => {{
-                                  const series = {{
-                                    name,
-                                    symbolSize: 20,
-                                    type: 'line',
-                                    smooth: true,
-                                    emphasis: {{
-                                      focus: 'series'
-                                    }},
-                                    endLabel: {{
-                                      show: true,
-                                      formatter: '{{a}}',
-                                      distance: 20
-                                    }},
-                                    lineStyle: {{
-                                      width: 4
-                                    }},
-                                    data: rankings[index]
-                                  }};
-                                  seriesList.push(series);
-                                }});
-                                return seriesList;
-                              }};
-
-                              return {{
-                                title: {{
-                                  text: '{Title}'
-                                }},
-                                tooltip: {{
-                                  trigger: 'item'
-                                }},
-                                grid: {{
-                                  left: 30,
-                                  right: 110,
-                                  bottom: 30,
-                                  containLabel: true
-                                }},
-                                toolbox: {{
-                                  feature: {{
-                                    saveAsImage: {{}}
-                                  }}
-                                }},
-                                xAxis: {{
-                                  type: 'category',
-                                  splitLine: {{
-                                    show: true
-                                  }},
-                                  axisLabel: {{
-                                    margin: 30,
-                                    fontSize: 16
-                                  }},
-                                  boundaryGap: false,
-                                  data: years
-                                }},
-                                yAxis: {{
-                                  type: 'value',
-                                  axisLabel: {{
-                                    margin: 30,
-                                    fontSize: 16,
-                                    formatter: '#{{value}}'
-                                  }},
-                                  inverse: true,
-                                  interval: 1,
-                                  min: 1,
-                                  max: names.length
-                                }},
-                                series: generateSeriesList()
-                              }};
-                            }};
-
-                            const names = ['Orange', 'Tomato', 'Apple', 'Sakana', 'Banana', 'Iwashi', 'Snappy Fish', 'Lemon', 'Pasta'];
-                            const years = {Serialize(years)};
-                            const rankings = {Serialize(rankingRates)};";
-
-        }
-
         protected override string GetOption()
         {
-            return "createChartOption(names, years, rankings)";
+            var rankings = BumpRankings ?? [];
+            return Serialize(new
+            {
+                title = new { text = Title },
+                tooltip = new { trigger = "item" },
+                grid = new { left = 30, right = 110, bottom = 30, outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
+                toolbox = new { feature = new { saveAsImage = new { } } },
+                xAxis = new
+                {
+                    type = "category",
+                    splitLine = new { show = true },
+                    axisLabel = new { margin = 30, fontSize = 16 },
+                    boundaryGap = false,
+                    data = rankings.Select(ranking => ranking.Year).Distinct()
+                },
+                yAxis = new
+                {
+                    type = "value",
+                    axisLabel = new { margin = 30, fontSize = 16, formatter = "#{value}" },
+                    inverse = true,
+                    interval = 1,
+                    min = 1,
+                    max = Math.Max(1, rankings.Count)
+                },
+                series = rankings.Select(ranking => new
+                {
+                    name = ranking.Name,
+                    symbolSize = 20,
+                    type = "line",
+                    smooth = true,
+                    emphasis = new { focus = "series" },
+                    endLabel = new { show = true, formatter = "{a}", distance = 20 },
+                    lineStyle = new { width = 4 },
+                    data = ranking.Ranking
+                })
+            });
         }
     }
 }

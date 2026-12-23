@@ -50,7 +50,7 @@ namespace eChartsV5.Line
     {
         #region Properties
         public static readonly DependencyProperty TitleData =
-                DependencyProperty.Register("Title", typeof(string), typeof(TemperatureChangeChart));
+                DependencyProperty.Register("Title", typeof(string), typeof(TemperatureChangeChart), OptionMetadata());
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -58,7 +58,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty XAxisData =
-                DependencyProperty.Register("XAxis", typeof(IAxis), typeof(TemperatureChangeChart));
+                DependencyProperty.Register("XAxis", typeof(IAxis), typeof(TemperatureChangeChart), OptionMetadata());
         public IAxis XAxis
         {
             get => (IAxis)GetValue(XAxisData);
@@ -66,7 +66,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty YAxisData =
-                DependencyProperty.Register("YAxis", typeof(IAxis), typeof(TemperatureChangeChart));
+                DependencyProperty.Register("YAxis", typeof(IAxis), typeof(TemperatureChangeChart), OptionMetadata());
         public IAxis YAxis
         {
             get => (IAxis)GetValue(YAxisData);
@@ -74,7 +74,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(TemperatureChangeChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(TemperatureChangeChart), OptionMetadata());
 
         public ObservableCollection<ISeries> Series
         {
@@ -94,30 +94,40 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-            return $@"{{
-                    title: {{
-                        text: '{Title}'
-                      }},
-                      tooltip: {{
-                        trigger: 'axis'
-                      }},
-                      legend: {{}},
-                      toolbox: {{
-                        show: true,
-                        feature: {{
-                          dataZoom: {{
-                            yAxisIndex: 'none'
-                          }},
-                          dataView: {{ readOnly: false }},
-                          magicType: {{ type: ['line', 'bar'] }},
-                          restore: {{}},
-                          saveAsImage: {{}}
-                        }}
-                      }},
-                      xAxis: {Serialize(XAxis)},
-                      yAxis: {Serialize(YAxis)},
-                      series: {Serialize(Series)}
-                    }}";
+            return Serialize(new
+            {
+                title = new { text = Title },
+                tooltip = new { trigger = "axis" },
+                legend = new { },
+                toolbox = new
+                {
+                    show = true,
+                    feature = new
+                    {
+                        dataZoom = new { yAxisIndex = "none" },
+                        dataView = new { readOnly = false },
+                        magicType = new { type = new[] { "line", "bar" } },
+                        restore = new { },
+                        saveAsImage = new { }
+                    }
+                },
+                xAxis = AxisOption(XAxis),
+                yAxis = AxisOption(YAxis),
+                series = Series ?? []
+            });
         }
+
+        private static object? AxisOption(IAxis? axis) => axis is null ? null : new
+        {
+            type = axis.Type,
+            splitLine = axis.SplitLine,
+            axisLabel = axis.AxisLabel,
+            boundaryGap = axis.BoundaryGap,
+            data = axis.Data,
+            inverse = axis.Inverse,
+            interval = axis.Interval == 0 ? (int?)null : axis.Interval,
+            min = axis.Min == 0 && axis.Max == 0 ? (int?)null : axis.Min,
+            max = axis.Min == 0 && axis.Max == 0 ? (int?)null : axis.Max
+        };
     }
 }

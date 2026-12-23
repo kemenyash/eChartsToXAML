@@ -51,7 +51,7 @@ namespace eChartsV5.Line
     {
         #region Properties
         public static readonly DependencyProperty TitleData =
-                DependencyProperty.Register("Title", typeof(string), typeof(GradientStackedAreaChart));
+                DependencyProperty.Register("Title", typeof(string), typeof(GradientStackedAreaChart), OptionMetadata());
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -59,7 +59,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(GradientStackedAreaChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(GradientStackedAreaChart), OptionMetadata());
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -67,7 +67,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(GradientStackedAreaChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(GradientStackedAreaChart), OptionMetadata());
 
         public ObservableCollection<ISeries> Series
         {
@@ -85,108 +85,56 @@ namespace eChartsV5.Line
             DefaultStyleKeyProperty.OverrideMetadata(typeof(GradientStackedAreaChart), new FrameworkPropertyMetadata(typeof(GradientStackedAreaChart)));
         }
 
-        protected string GetSeries()
+        protected string GetSeries() =>
+            string.Join(",", GetSeriesOptions().Select(series => Serialize(series)));
+
+        private IEnumerable<object> GetSeriesOptions()
         {
-            const string seriesTemplate = @"
+            return (Series ?? []).Select(series => new
             {
-                name: '[name]',
-                type: 'line',
-                stack: '[total]',
-                smooth: [smooth],
-                lineStyle: [line_style],
-                showSymbol: false,
-                areaStyle: {
-                    opacity: 0.8,
-                    color: new echarts.graphic.LinearGradient([x0], [y0], [x1], [y1], [[color]])
+                name = series.Name,
+                type = "line",
+                stack = series.StackValue,
+                smooth = series.Smooth,
+                lineStyle = series.LineStyle,
+                showSymbol = false,
+                areaStyle = new
+                {
+                    opacity = 0.8,
+                    color = series.AreaStyle is IAreaGradientStyle style ? new
+                    {
+                        type = "linear",
+                        x = style.X0,
+                        y = style.Y0,
+                        x2 = style.X1,
+                        y2 = style.Y1,
+                        colorStops = style.GradientProps.Select(stop => new { offset = stop.Offset, color = stop.Color }),
+                        global = false
+                    } : null
                 },
-                emphasis: [emphasis],
-                data: [data]
-            }";
-
-            const string colorTemplate = @"
-            {
-                offset: [offset],
-                color: '[color]'
-            }";
-
-            var series = Series.Select(serie =>
-            {
-                var areaGradientStyle = serie.AreaStyle as IAreaGradientStyle;
-                var colors = areaGradientStyle.GradientProps
-                    .Select(gradientProp => colorTemplate
-                        .Replace("[offset]", gradientProp.Offset.ToString())
-                        .Replace("[color]", gradientProp.Color))
-                    .ToArray();
-
-                var colorString = string.Join(",", colors);
-
-                return seriesTemplate
-                    .Replace("[x0]", areaGradientStyle.X0.ToString())
-                    .Replace("[x1]", areaGradientStyle.X1.ToString())
-                    .Replace("[y0]", areaGradientStyle.Y0.ToString())
-                    .Replace("[y1]", areaGradientStyle.Y1.ToString())
-                    .Replace("[name]", serie.Name)
-                    .Replace("[total]", serie.StackValue)
-                    .Replace("[smooth]", serie.Smooth.ToString().ToLower())
-                    .Replace("[line_style]", Serialize(serie.LineStyle).ToLower())
-                    .Replace("[color]", colorString)
-                    .Replace("[emphasis]", Serialize(serie.Emphasis).ToLower())
-                    .Replace("[data]", Serialize(serie.Data));
+                emphasis = series.Emphasis,
+                data = series.Data
             });
-
-            return string.Join(",", series);
         }
-
 
         protected override string GetOption()
         {
-            var legend = new ObservableCollection<string>(Series?.Select(x => x.Name) ?? new string[] { });
-            var series = GetSeries();
-
-            var option = $@"{{
-                  color: ['#80FFA5', '#00DDFF', '#37A2FF', '#FF0087', '#FFBF00'],
-                  title: {{
-                    text: '{Title}'
-                  }},
-                  tooltip: {{
-                    trigger: 'axis',
-                    axisPointer: {{
-                      type: 'cross',
-                      label: {{
-                        backgroundColor: '#6a7985'
-                      }}
-                    }}
-                  }},
-                  legend: {{
-                    data: {Serialize(legend)}
-                  }},
-                  toolbox: {{
-                    feature: {{
-                      saveAsImage: {{}}
-                    }}
-                  }},
-                  grid: {{
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
-                    containLabel: true
-                  }},
-                  xAxis: [
-                    {{
-                      type: 'category',
-                      boundaryGap: false,
-                      data: {Serialize(XAxis)}
-                    }}
-                  ],
-                  yAxis: [
-                    {{
-                      type: 'value'
-                    }}
-                  ],
-                  series: [{series}]
-                }}";
-
-            return option;
+            return Serialize(new
+            {
+                color = new[] { "#80FFA5", "#00DDFF", "#37A2FF", "#FF0087", "#FFBF00" },
+                title = new { text = Title },
+                tooltip = new
+                {
+                    trigger = "axis",
+                    axisPointer = new { type = "cross", label = new { backgroundColor = "#6a7985" } }
+                },
+                legend = new { data = Series?.Select(series => series.Name) ?? [] },
+                toolbox = new { feature = new { saveAsImage = new { } } },
+                grid = new { left = "3%", right = "4%", bottom = "3%", outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
+                xAxis = new[] { new { type = "category", boundaryGap = false, data = XAxis } },
+                yAxis = new[] { new { type = "value" } },
+                series = GetSeriesOptions()
+            });
         }
     }
 }

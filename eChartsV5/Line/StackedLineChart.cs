@@ -53,7 +53,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedLineChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedLineChart), OptionMetadata());
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -62,7 +62,7 @@ namespace eChartsV5.Line
 
         
         public static readonly DependencyProperty BoundaryGapData =
-            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(StackedLineChart));
+            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(StackedLineChart), OptionMetadata());
         public bool BoundaryGap
         {
             get => (bool)GetValue(BoundaryGapData);
@@ -70,7 +70,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty TitleData =
-                DependencyProperty.Register("Title", typeof(string), typeof(StackedLineChart));
+                DependencyProperty.Register("Title", typeof(string), typeof(StackedLineChart), OptionMetadata());
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -78,7 +78,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedLineChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedLineChart), OptionMetadata());
 
         public ObservableCollection<ISeries> Series
         {
@@ -97,38 +97,17 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-          var legend = new ObservableCollection<string>(Series?.Select(x => x.Name) ?? new string[] { });
-            return @$"{{
-                  title: {{
-                    text: '{Title}'
-                  }},
-                  tooltip: {{
-                    trigger: 'axis'
-                  }},
-                  legend: {{
-                    data: {Serialize(legend)}
-                  }},
-                  grid: {{
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
-                    containLabel: true
-                  }},
-                  toolbox: {{
-                    feature: {{
-                      saveAsImage: {{}}
-                    }}
-                  }},
-                  xAxis: {{
-                    type: 'category',
-                    boundaryGap: false,
-                    data: {Serialize(XAxis)}
-                  }},
-                  yAxis: {{
-                    type: 'value'
-                  }},
-                  series: {Serialize(Series)}
-                }}";
+            return Serialize(new
+            {
+                title = new { text = Title },
+                tooltip = new { trigger = "axis" },
+                legend = new { data = Series?.Select(series => series.Name) ?? [] },
+                grid = new { left = "3%", right = "4%", bottom = "3%", outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
+                toolbox = new { feature = new { saveAsImage = new { } } },
+                xAxis = new { type = "category", boundaryGap = false, data = XAxis },
+                yAxis = new { type = "value" },
+                series = Series ?? []
+            });
         }
 
     }

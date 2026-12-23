@@ -1,11 +1,11 @@
 ﻿using eChartsV5.Interfaces;
 using System;
+using ECharts.Wpf;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Tests.Models;
@@ -14,6 +14,11 @@ namespace Tests.ViewModels
 {
     public class LineViewModel : ViewModelBase
     {
+        public ObservableCollection<ChartValue> SampleValues { get; } =
+            [new("Jan", 120), new("Feb", 150), new("Mar", 135), new("Apr", 180)];
+
+        public EChartsChart MixedChart { get; } = new() { Key = "MixedLineBar" };
+
         #region Properties
         private ObservableCollection<ISeries> stackedLineChartSeries;
         public ObservableCollection<ISeries> StackedLineChartSeries
@@ -40,7 +45,7 @@ namespace Tests.ViewModels
         private ObservableCollection<int> basicLineChartSeries;
         public ObservableCollection<int> BasicLineChartSeries
         {
-            get => smoothedLineChartSeries;
+            get => basicLineChartSeries;
             set
             {
                 basicLineChartSeries = value;
@@ -138,7 +143,27 @@ namespace Tests.ViewModels
 
         #endregion
 
-        public LineViewModel() => Initialiozation();
+        public LineViewModel()
+        {
+            Initialiozation();
+            MixedChart.SetOptions(new
+            {
+                title = new { text = "Orders and conversion rate" },
+                tooltip = new { trigger = "axis" },
+                legend = new { },
+                xAxis = new { type = "category", data = new[] { "Jan", "Feb", "Mar", "Apr" } },
+                yAxis = new[]
+                {
+                    new { type = "value", name = "Orders" },
+                    new { type = "value", name = "Conversion (%)" }
+                },
+                series = new[]
+                {
+                    new { name = "Orders", type = "bar", yAxisIndex = 0, data = new[] { 120, 150, 135, 180 } },
+                    new { name = "Conversion", type = "line", yAxisIndex = 1, data = new[] { 3, 4, 4, 5 } }
+                }
+            });
+        }
 
         private void Initialiozation()
         {
@@ -526,7 +551,7 @@ namespace Tests.ViewModels
             {
                 Type = "category",
                 BoundaryGap = false,
-                Data = JsonSerializer.Serialize(Week),
+                Data = Week.ToArray(),
             };
 
             TemperatureChartYAxis = new Axis

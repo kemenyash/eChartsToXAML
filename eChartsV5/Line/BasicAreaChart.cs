@@ -52,7 +52,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(BasicAreaChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(BasicAreaChart), OptionMetadata());
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -60,7 +60,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(BasicAreaChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<int>), typeof(BasicAreaChart), OptionMetadata());
 
         public ObservableCollection<int> Series
         {
@@ -72,7 +72,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty BoundaryGapData =
-            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(BasicAreaChart));
+            DependencyProperty.Register("BoundaryGap", typeof(bool), typeof(BasicAreaChart), OptionMetadata());
         public bool BoundaryGap
         {
             get => (bool)GetValue(BoundaryGapData);
@@ -87,23 +87,12 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-            return @$"{{
-                      xAxis: {{
-                        type: 'category',
-                        boundaryGap: {BoundaryGap.ToString().ToLower()},
-                        data: {Serialize(XAxis)}
-                      }},
-                      yAxis: {{
-                        type: 'value'
-                      }},
-                      series: [
-                        {{
-                          data: {Serialize(Series)},
-                          type: 'line',
-                          areaStyle: {{}}
-                        }}
-                      ]
-                    }}";
+            return Serialize(new
+            {
+                xAxis = new { type = "category", boundaryGap = BoundaryGap, data = XAxis ?? [] },
+                yAxis = new { type = "value" },
+                series = new[] { new { type = "line", data = Series ?? [], areaStyle = new { } } }
+            });
         }
     }
 }

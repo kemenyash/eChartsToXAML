@@ -1,7 +1,9 @@
 ﻿using System.Text;
+using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Threading;
 using Microsoft.Web.WebView2.Wpf;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -15,6 +17,7 @@ using eChartsV5.Line;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
 using System.Text.Json;
+using ECharts.Wpf;
 
 namespace eChartsV5
 {
@@ -24,32 +27,35 @@ namespace eChartsV5
         protected static string eChartsCore;
         protected WebView2 basicContainer;
         protected JsonSerializerOptions jsonSerializeOptions;
+        private EChartsControl? chartHost;
+        private EChartsChart? chart;
+        private DispatcherOperation? optionsRefresh;
+        internal WebView2? Browser => chartHost?.Browser ?? basicContainer;
+        internal static string BrowserLibrary => eChartsCore;
         #endregion
 
         #region Parent properties
         public static readonly DependencyProperty ContainerWidthData =
-                DependencyProperty.Register("ContainerWidth", typeof(double), typeof(BasicLineChart));
+                DependencyProperty.Register("ContainerWidth", typeof(double), typeof(eChartsControl),
+                    new PropertyMetadata(700d, OnContainerSizeChanged));
         public double ContainerWidth
         {
             get => (double)GetValue(ContainerWidthData);
             set
             {
                 SetValue(ContainerWidthData, value);
-                Width = value + 10;
-                _ = basicContainer?.ExecuteScriptAsync($"updateContainerSize({ContainerWidth}, {ContainerHeight})");
             }
         }
 
         public static readonly DependencyProperty ContainerHeightData =
-                DependencyProperty.Register("ContainerHeight", typeof(double), typeof(BasicLineChart));
+                DependencyProperty.Register("ContainerHeight", typeof(double), typeof(eChartsControl),
+                    new PropertyMetadata(300d, OnContainerSizeChanged));
         public double ContainerHeight
         {
             get => (double)GetValue(ContainerHeightData);
             set
             {
                 SetValue(ContainerHeightData, value);
-                Height = value + 10;
-                _ = basicContainer?.ExecuteScriptAsync($"updateContainerSize({ContainerWidth}, {ContainerHeight})");
             }
         }
 
@@ -61,6 +67,88 @@ namespace eChartsV5
 
         #region Contract members
         protected abstract string GetOption();
+        /// <summary>The same live chart description used by the control's default host.</summary>
+        public EChartsChart Chart
+        {
+            get
+            {
+                if (chart is null)
+                {
+                    using var options = JsonDocument.Parse(GetOption());
+                    chart = new EChartsChart
+                    {
+                        Key = GetType().Name,
+                        Width = ContainerWidth,
+                        Height = ContainerHeight,
+                        Options = options.RootElement
+                    };
+                }
+                return chart;
+            }
+        }
+
+        internal void ReleasePage()
+        {
+            chartHost?.ReleasePage();
+            basicContainer?.Dispose();
+            basicContainer = null!;
+        }
+
+        private protected static PropertyMetadata OptionMetadata() => new(OnOptionPropertyChanged);
+
+        private static void OnOptionPropertyChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
+        {
+            var chart = (eChartsControl)sender;
+            if (args.OldValue is INotifyCollectionChanged previous)
+                CollectionChangedEventManager.RemoveHandler(previous, chart.OnOptionCollectionChanged);
+            if (args.NewValue is INotifyCollectionChanged current)
+                CollectionChangedEventManager.AddHandler(current, chart.OnOptionCollectionChanged);
+
+            chart.QueueOptionsRefresh();
+        }
+
+        private void OnOptionCollectionChanged(object? sender, NotifyCollectionChangedEventArgs args) =>
+            QueueOptionsRefresh();
+
+        private void QueueOptionsRefresh()
+        {
+            if (!Dispatcher.CheckAccess())
+            {
+                Dispatcher.BeginInvoke(QueueOptionsRefresh);
+                return;
+            }
+
+            if (chart is not null && optionsRefresh is null)
+                optionsRefresh = Dispatcher.InvokeAsync(RefreshOptions, DispatcherPriority.DataBind);
+        }
+
+        private void RefreshOptions()
+        {
+            optionsRefresh = null;
+            if (chart is null)
+                return;
+
+            using var options = JsonDocument.Parse(GetOption());
+            chart.Options = options.RootElement;
+        }
+
+        private static void OnContainerSizeChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
+        {
+            var control = (eChartsControl)sender;
+            control.SetCurrentValue(args.Property == ContainerWidthData ? WidthProperty : HeightProperty,
+                (double)args.NewValue + 10);
+            if (control.chart is { } chart)
+            {
+                chart.Width = control.ContainerWidth;
+                chart.Height = control.ContainerHeight;
+            }
+
+            if (control.basicContainer is not null)
+            {
+                _ = control.basicContainer.ExecuteScriptAsync(FormattableString.Invariant(
+                    $"updateContainerSize({control.ContainerWidth}, {control.ContainerHeight})"));
+            }
+        }
         #endregion
 
         #region Constructors
@@ -77,8 +165,8 @@ namespace eChartsV5
             {
                 DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
             };
-            ContainerHeight = 300;
-            ContainerWidth = 700;
+            SetCurrentValue(HeightProperty, 310d);
+            SetCurrentValue(WidthProperty, 710d);
         }
         #endregion
 
@@ -102,7 +190,7 @@ namespace eChartsV5
         }
         protected string HexToRgbaConverterFunction()
         {
-            return $@"               
+            return $@"
                 function hexToRgba(hex) {{
 
                     hex = hex.replace(/^#/, '');
@@ -145,6 +233,7 @@ namespace eChartsV5
 
                           var eChart = echarts.init(document.getElementById('main'));
                           var option = {option};
+                          eChart.on('rendered', () => window.firstChartRender ??= Date.now());
                           eChart.setOption(option);
                         </script>
                       </body>
@@ -155,6 +244,13 @@ namespace eChartsV5
         public override void OnApplyTemplate()
         {
             base.OnApplyTemplate();
+
+            chartHost = GetTemplateChild("PART_ChartHost") as EChartsControl;
+            if (chartHost is not null)
+            {
+                chartHost.Chart = Chart;
+                return;
+            }
 
             basicContainer = GetTemplateChild("PART_WebView") as WebView2;
             if (basicContainer != null)

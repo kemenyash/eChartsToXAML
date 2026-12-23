@@ -52,7 +52,7 @@ namespace eChartsV5.Line
         #region Properties
 
         public static readonly DependencyProperty XAxisData =
-            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedAreaChart));
+            DependencyProperty.Register("XAxis", typeof(ObservableCollection<string>), typeof(StackedAreaChart), OptionMetadata());
         public ObservableCollection<string> XAxis
         {
             get => (ObservableCollection<string>)GetValue(XAxisData);
@@ -60,7 +60,7 @@ namespace eChartsV5.Line
         }
 
         public static readonly DependencyProperty SeriesData =
-            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedAreaChart));
+            DependencyProperty.Register("Series", typeof(ObservableCollection<ISeries>), typeof(StackedAreaChart), OptionMetadata());
 
         public ObservableCollection<ISeries> Series
         {
@@ -73,7 +73,7 @@ namespace eChartsV5.Line
 
 
         public static readonly DependencyProperty TitleData =
-            DependencyProperty.Register("Title", typeof(string), typeof(StackedAreaChart));
+            DependencyProperty.Register("Title", typeof(string), typeof(StackedAreaChart), OptionMetadata());
         public string Title
         {
             get => (string)GetValue(TitleData);
@@ -91,48 +91,21 @@ namespace eChartsV5.Line
 
         protected override string GetOption()
         {
-            var legend = new ObservableCollection<string>(Series?.Select(x => x.Name) ?? new string[] {});
-            return $@"{{
-                  title: {{
-                    text: '{Title}'
-                  }},
-                  tooltip: {{
-                    trigger: 'axis',
-                    axisPointer: {{
-                      type: 'cross',
-                      label: {{
-                        backgroundColor: '#6a7985'
-                      }}
-                    }}
-                  }},
-                  legend: {{
-                    data: { Serialize(legend) }
-                  }},
-                  toolbox: {{
-                    feature: {{
-                      saveAsImage: {{}}
-                    }}
-                  }},
-                  grid: {{
-                    left: '3%',
-                    right: '4%',
-                    bottom: '3%',
-                    containLabel: true
-                  }},
-                  xAxis: [
-                    {{
-                      type: 'category',
-                      boundaryGap: false,
-                      data: {Serialize(XAxis)}
-                    }}
-                  ],
-                  yAxis: [
-                    {{
-                      type: 'value'
-                    }}
-                  ],
-                  series: {Serialize(Series)}
-                }}";
+            return Serialize(new
+            {
+                title = new { text = Title },
+                tooltip = new
+                {
+                    trigger = "axis",
+                    axisPointer = new { type = "cross", label = new { backgroundColor = "#6a7985" } }
+                },
+                legend = new { data = Series?.Select(series => series.Name) ?? [] },
+                toolbox = new { feature = new { saveAsImage = new { } } },
+                grid = new { left = "3%", right = "4%", bottom = "3%", outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
+                xAxis = new[] { new { type = "category", boundaryGap = false, data = XAxis } },
+                yAxis = new[] { new { type = "value" } },
+                series = Series ?? []
+            });
         }
     }
 }
