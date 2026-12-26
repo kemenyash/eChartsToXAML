@@ -6,7 +6,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>ECharts.Core</PackageId>
-    <Version>0.1.0-preview.3</Version>
+    <Version>0.1.0-preview.4</Version>
     <Authors>eChartsToXAML contributors</Authors>
     <Description>Platform-independent chart definitions and option models for Apache ECharts.</Description>
     <PackageTags>echarts;charts;visualization</PackageTags>
@@ -14,6 +14,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>package-icon.png</PackageIcon>
     <PackageReleaseNotes>Preview of platform-independent ECharts definitions and option models for .NET 11.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
@@ -21,5 +22,6 @@
     <InternalsVisibleTo Include="eChartsV5" />
     <None Update="README.md" Pack="true" PackagePath="/" />
     <None Include="..\LICENSE" Pack="true" PackagePath="/" />
+    <None Include="..\assets\package-icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 </Project>

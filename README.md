@@ -20,7 +20,7 @@ The preview targets **.NET 11 for Windows** and requires the **Microsoft Edge We
 In your WPF project, reference the package from that feed.
 
 ```xml
-<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.3" />
+<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.4" />
 ```
 
 Add a chart to a window whose data context exposes an `ObservableCollection<ChartValue>` named `Readings`. Replacing an entry in that collection updates the chart.

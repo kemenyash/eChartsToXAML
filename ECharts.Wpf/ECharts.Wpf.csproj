@@ -7,13 +7,14 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>ECharts.Wpf</PackageId>
-    <Version>0.1.0-preview.3</Version>
+    <Version>0.1.0-preview.4</Version>
     <Authors>eChartsToXAML contributors</Authors>
     <Description>Apache ECharts controls and a shared WebView2 dashboard for WPF, with legacy XAML adapters.</Description>
     <PackageTags>echarts;wpf;webview2;charts;dashboard</PackageTags>
     <RepositoryUrl>https://github.com/kemenyash/eChartsToXAML</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>NUGET.md</PackageReadmeFile>
+    <PackageIcon>package-icon.png</PackageIcon>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReleaseNotes>Preview of .NET 11 WPF controls, a shared WebView2 dashboard, and compatibility adapters for existing XAML.</PackageReleaseNotes>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeLegacyAdapters</TargetsForTfmSpecificBuildOutput>
@@ -26,6 +27,7 @@
     <InternalsVisibleTo Include="Tests" />
     <None Include="..\NUGET.md" Pack="true" PackagePath="/" />
     <None Include="..\LICENSE" Pack="true" PackagePath="/" />
+    <None Include="..\assets\package-icon.png" Pack="true" PackagePath="/" />
     <None Update="Static\js\ECHARTS-LICENSE.txt;Static\js\ECHARTS-NOTICE.txt" Pack="true"
           PackagePath="third-party/%(Filename)%(Extension)" />
   </ItemGroup>

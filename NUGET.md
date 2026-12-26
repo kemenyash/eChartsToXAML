@@ -5,7 +5,7 @@ Display [Apache ECharts](https://echarts.apache.org/en/index.html) 6.1.0 charts 
 Add the local feed to a Windows WPF project targeting .NET 11, then add this reference. NuGet also resolves `ECharts.Core` and `Microsoft.Web.WebView2`.
 
 ```xml
-<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.3" />
+<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.4" />
 ```
 
 ## Quick start

@@ -5,7 +5,7 @@ Create platform-independent Apache ECharts chart definitions in .NET 11. The pac
 Reference the preview directly for host-independent chart definitions or sampling.
 
 ```xml
-<PackageReference Include="ECharts.Core" Version="0.1.0-preview.3" />
+<PackageReference Include="ECharts.Core" Version="0.1.0-preview.4" />
 ```
 
 ```csharp
