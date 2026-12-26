@@ -1,6 +1,6 @@
 # ECharts.Wpf
 
-Display Apache ECharts 6.1.0 charts in a .NET 11 WPF application. The package bundles the ECharts script for offline use and requires the Microsoft Edge WebView2 Runtime on the client machine.
+Display [Apache ECharts](https://echarts.apache.org/en/index.html) 6.1.0 charts in a .NET 11 WPF application. The package bundles the ECharts script for offline use and requires the Microsoft Edge WebView2 Runtime on the client machine.
 
 Add the local feed to a Windows WPF project targeting .NET 11, then add this reference. NuGet also resolves `ECharts.Core` and `Microsoft.Web.WebView2`.
 
@@ -68,6 +68,8 @@ For Bar, Pie and Donut, replace individual `ChartValue` entries in an `Observabl
 ## Legacy XAML
 
 Existing XAML can continue using `xmlns:line="clr-namespace:eChartsV5.Line;assembly=eChartsV5"`. The package includes the adapter assembly, so this markup works with the same package reference.
+
+The adapter keeps its original assembly name for XAML compatibility. Its charts render through the Apache ECharts 6.1.0 bundle in `ECharts.Wpf`.
 
 ```xml
 <line:BasicLineChart XAxis="{Binding LegacyLabels}" Series="{Binding LegacySeries}" />

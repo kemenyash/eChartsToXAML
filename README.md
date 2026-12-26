@@ -1,6 +1,6 @@
 # ECharts for WPF
 
-Add Apache ECharts 6.1.0 to a .NET 11 WPF app. Start with a single chart bound to your view model, or put several charts together in a dashboard that shares one WebView2.
+Add [Apache ECharts](https://echarts.apache.org/en/index.html) 6.1.0 to a .NET 11 WPF app. Start with a single chart bound to your view model, or put several charts together in a dashboard that shares one WebView2.
 
 ![WPF dashboard showing a gradient stacked area chart with its legend below the axis labels](assets/dashboard.jpg)
 
@@ -75,5 +75,7 @@ Select **Line + bar** and press **Start**. Orders and conversion rate update onc
 | ECharts.Benchmarks | .NET CLI that runs and verifies the benchmark scenarios |
 
 The WPF layer depends on Core. The adapter assembly depends on the current libraries and is included in the WPF package for old XAML. Core can be referenced independently. The gallery and benchmark runner stay outside the packages.
+
+The `eChartsV5` name comes from the original assembly. It preserves existing XAML references. Those controls render through the same Apache ECharts 6.1.0 bundle in `ECharts.Wpf`.
 
 The preview packages use the Apache-2.0 license.
