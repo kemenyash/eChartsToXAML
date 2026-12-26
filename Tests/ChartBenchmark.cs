@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
 using System.Windows.Media;
-using eChartsV5.Interfaces;
+using ECharts.Core.Interfaces;
 using ECharts.Wpf;
 using Microsoft.Web.WebView2.Wpf;
 using Tests.Models;
@@ -81,6 +81,7 @@ internal static class ChartBenchmark
         var chartData = (LineViewModel)reopened.DataContext;
         if (shared)
             chartData.BasicLineChartSeries = [901, .. chartData.BasicLineChartSeries.Skip(1)];
+            chartData.RefreshGalleryCharts();
         viewModel.CurrentCharts = reopened;
         var reopenedCharts = await WaitForChartsAsync(reopened);
 
@@ -429,6 +430,7 @@ internal static class ChartBenchmark
              "series":[{"type":"bar","data":[702]},{"type":"line","yAxisIndex":1,"data":[9]}]}
             """);
         data.MixedChart.Options = mixed.RootElement;
+        data.RefreshGalleryCharts();
     }
 
     private static async Task<ChartState[]> WaitForChartsAsync(Line view)

@@ -5,7 +5,7 @@ Display [Apache ECharts](https://echarts.apache.org/en/index.html) 6.1.0 charts 
 Add the local feed to a Windows WPF project targeting .NET 11, then add this reference. NuGet also resolves `ECharts.Core` and `Microsoft.Web.WebView2`.
 
 ```xml
-<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.4" />
+<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.5" />
 ```
 
 ## Quick start
@@ -40,7 +40,7 @@ Sampling defaults to `None`. LTTB selects representative points for the trend. M
 
 The limit defaults to 2,000 (minimum 4). Sampling rebuilds the selection on collection changes and leaves the source intact. The chart's `Options` and `ToDefinition()` describe the selected data. Share the control's `Chart` in `EChartsDashboard.ItemsSource` to display the same selection.
 
-`LargeRendering` defaults to false. It enables the ECharts large bar path with progressive drawing disabled. It keeps all supplied bars, but individual bar styling and interaction can differ. It can also be combined with sampling. Existing raw options, legacy controls, Pie and Donut keep their existing behavior.
+`LargeRendering` defaults to false. It enables the ECharts large bar path with progressive drawing disabled. It keeps all supplied bars, but individual bar styling and interaction can differ. It can also be combined with sampling. Raw options, Pie and Donut keep their existing behavior.
 
 ### Zoom and adaptive sampling
 
@@ -63,17 +63,7 @@ Use `IsVirtualizing="True"` on `EChartsDashboard` to create ECharts instances on
 
 The host combines newer changes while the browser processes the current batch. A shared dashboard applies this pacing across all charts in its WebView2.
 
-For Bar, Pie and Donut, replace individual `ChartValue` entries in an `ObservableCollection<ChartValue>` on the UI thread. Single-item add, remove, move and replace notifications are sent as edits. Resets, range notifications, configuration changes and large backlogs use snapshot comparison. Custom options and legacy controls retain series-level updates. The public `Options` snapshot stays current after dispatcher processing. Large series still incur snapshot parsing and ECharts layout costs.
-
-## Legacy XAML
-
-Existing XAML can continue using `xmlns:line="clr-namespace:eChartsV5.Line;assembly=eChartsV5"`. The package includes the adapter assembly, so this markup works with the same package reference.
-
-The adapter keeps its original assembly name for XAML compatibility. Its charts render through the Apache ECharts 6.1.0 bundle in `ECharts.Wpf`.
-
-```xml
-<line:BasicLineChart XAxis="{Binding LegacyLabels}" Series="{Binding LegacySeries}" />
-```
+For Bar, Pie and Donut, replace individual `ChartValue` entries in an `ObservableCollection<ChartValue>` on the UI thread. Single-item add, remove, move and replace notifications are sent as edits. Resets, range notifications, configuration changes and large backlogs use snapshot comparison. Custom options retain series-level updates. The public `Options` snapshot stays current after dispatcher processing. Large series still incur snapshot parsing and ECharts layout costs.
 
 ## Live binding example
 
@@ -99,4 +89,4 @@ dotnet pack ECharts.Core/ECharts.Core.csproj -c Release --no-build -o artifacts/
 dotnet pack ECharts.Wpf/ECharts.Wpf.csproj -c Release --no-build -o artifacts/nuget
 ```
 
-The solution build supplies the legacy adapter DLL. The project is licensed under Apache-2.0. The WPF package includes the Apache ECharts license and notice in `third-party/`.
+The project is licensed under Apache-2.0. The WPF package includes the Apache ECharts license and notice in `third-party/`.

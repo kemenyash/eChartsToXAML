@@ -1,4 +1,4 @@
-﻿using eChartsV5.Interfaces;
+﻿using ECharts.Core.Interfaces;
 using ECharts.Core;
 using ECharts.Wpf;
 using System.Collections.ObjectModel;
@@ -91,6 +91,7 @@ namespace Tests.ViewModels
             SampleValues = new ObservableCollection<ChartValue>(dataset.Orders);
             OnPropertyChanged(nameof(SampleValues));
             MixedChart.SetOptions(CreateMixedOptions(dataset.Orders, dataset.Conversion));
+            RefreshGalleryCharts();
         }
 
         private static bool Matches(IReadOnlyList<int[]> values, int seriesCount, int categories) =>
@@ -229,6 +230,30 @@ namespace Tests.ViewModels
         }
 
         #endregion
+
+        /// <summary>Chart models shared by the standalone controls and dashboard.</summary>
+        public Dictionary<string, EChartsChart> GalleryCharts { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>Applies the current demo data to the charts built from ECharts options.</summary>
+        internal void RefreshGalleryCharts()
+        {
+            void Apply(string key, object options)
+            {
+                if (!GalleryCharts.TryGetValue(key, out var chart))
+                    GalleryCharts.Add(key, chart = new EChartsChart { Key = key });
+                chart.Options = System.Text.Json.JsonSerializer.SerializeToElement(options, ChartDefinition.SerializerOptions);
+            }
+
+            Apply("BasicLineChart", ChartOptions.Line(Week, BasicLineChartSeries));
+            Apply("SmoothedLineChart", ChartOptions.SmoothLine(Week, SmoothedLineChartSeries));
+            Apply("BasicAreaChart", ChartOptions.Area(Week, BasicAreaChartSeries, false));
+            Apply("StackedLineChart", ChartOptions.StackedLine("Stacked Line Chart", Week, StackedLineChartSeries));
+            Apply("StackedAreaChart", ChartOptions.StackedArea("Stacked Area Chart", Week, StackedAreaChartSeries));
+            Apply("GradientStackedAreaChart", ChartOptions.GradientArea("Gradient Stacked Area Chart", Week, GradientStackedAreaChartSeries));
+            Apply("BumpRankingChart", ChartOptions.BumpRanking("Bump Chart (Ranking)", BumpRankings));
+            Apply("TemperatureChangeChart", ChartOptions.Temperature("Temperature Change", TemperatureChartXAxis,
+                TemperatureChartYAxis, TemperatureChartSeries));
+        }
 
         public LineViewModel()
         {
@@ -719,6 +744,7 @@ namespace Tests.ViewModels
                     }
                 },
             };
+            RefreshGalleryCharts();
         }
     }
 }

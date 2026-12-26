@@ -11,7 +11,7 @@ Add [Apache ECharts](https://echarts.apache.org/en/index.html) 6.1.0 to a .NET 1
 - **Update through binding.** Bind typed line, bar, pie and donut controls to an observable collection, or supply an ECharts options model for custom charts.
 - **Inspect large datasets.** Line and bar controls support LTTB and MinMax sampling, and can resample the source as the user zooms. Bar charts can also opt into ECharts large rendering.
 - **Share one browser across charts.** The dashboard supports optional virtualization and restores zoom when a chart returns to view.
-- **Keep existing XAML.** The WPF package includes the legacy adapter assembly. Use the separate Core package for chart definitions and sampling outside WPF.
+- **Use Core on its own.** Create chart definitions or sample data outside WPF with `ECharts.Core`.
 
 ## Get started
 
@@ -20,7 +20,7 @@ The preview targets **.NET 11 for Windows** and requires the **Microsoft Edge We
 In your WPF project, reference the package from that feed.
 
 ```xml
-<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.4" />
+<PackageReference Include="ECharts.Wpf" Version="0.1.0-preview.5" />
 ```
 
 Add a chart to a window whose data context exposes an `ObservableCollection<ChartValue>` named `Readings`. Replacing an entry in that collection updates the chart.
@@ -42,7 +42,7 @@ To show several charts together, bind the dashboard to a collection of `EChartsC
                           Height="640" />
 ```
 
-The [package guide](NUGET.md) also shows bar, pie, donut and legacy XAML usage.
+The [package guide](NUGET.md) also shows bar, pie and donut usage.
 
 ## Try the demo
 
@@ -66,16 +66,13 @@ Select **Line + bar** and press **Start**. Orders and conversion rate update onc
 
 | Project or folder | Responsibility |
 |---|---|
-| ECharts.Core | Host-independent chart definitions, option builders, legacy contracts and sampling algorithms |
+| ECharts.Core | Host-independent chart definitions, option builders and sampling algorithms |
 | ECharts.Wpf/Charts | Public WPF controls, dependency properties and chart models |
 | ECharts.Wpf/Binding | Collection snapshots and incremental edits |
 | ECharts.Wpf/Rendering | Option comparison and WebView2 hosting, rendering schedule and browser document |
-| eChartsV5 | Compatibility assembly for existing XAML namespaces and types |
 | Tests | WPF gallery and benchmark worker |
 | ECharts.Benchmarks | .NET CLI that runs and verifies the benchmark scenarios |
 
-The WPF layer depends on Core. The adapter assembly depends on the current libraries and is included in the WPF package for old XAML. Core can be referenced independently. The gallery and benchmark runner stay outside the packages.
-
-The `eChartsV5` name comes from the original assembly. It preserves existing XAML references. Those controls render through the same Apache ECharts 6.1.0 bundle in `ECharts.Wpf`.
+The WPF layer depends on Core. Core can be referenced independently. The gallery and benchmark runner stay outside the packages.
 
 The preview packages use the Apache-2.0 license.

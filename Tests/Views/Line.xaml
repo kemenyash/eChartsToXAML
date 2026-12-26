@@ -3,7 +3,6 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:line="clr-namespace:eChartsV5.Line;assembly=eChartsV5"
     xmlns:charts="clr-namespace:ECharts.Wpf;assembly=ECharts.Wpf"
     xmlns:local="clr-namespace:Tests.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -19,64 +18,43 @@
         <StackPanel x:Name="ChartPanel" Margin="24,20,24,20">
 
             <StackPanel>
-                <line:BasicLineChart Background="{Binding ChartBackground}"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding BasicLineChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[BasicLineChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:SmoothedLineChart Background="{Binding ChartBackground}"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding SmoothedLineChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[SmoothedLineChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:BasicAreaChart Background="{Binding ChartBackground}"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding BasicAreaChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[BasicAreaChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:StackedLineChart Background="{Binding ChartBackground}"
-                    Title="Stacked Line Chart"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding StackedLineChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[StackedLineChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:StackedAreaChart Background="{Binding ChartBackground}"
-                    Title="Stacked Area Chart"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding StackedAreaChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[StackedAreaChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:GradientStackedAreaChart Background="{Binding ChartBackground}"
-                    Title="Gradient Stacked Area Chart"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding GradientStackedAreaChartSeries}"
-                    XAxis="{Binding Week}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[GradientStackedAreaChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:BumpRankingChart Background="{Binding ChartBackground}"
-                    Title="Bump Chart (Ranking)"
-                    BumpRankings="{Binding BumpRankings}"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[BumpRankingChart]}" />
             </StackPanel>
 
             <StackPanel>
-                <line:TemperatureChangeChart Background="{Binding ChartBackground}"
-                    Title="Temperature Change"
-                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
-                    Series="{Binding TemperatureChartSeries}"
-                    XAxis="{Binding TemperatureChartXAxis}"
-                    YAxis="{Binding TemperatureChartYAxis}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900"
+                    Height="{x:Static local:Line.ChartHeight}" Chart="{Binding GalleryCharts[TemperatureChangeChart]}" />
             </StackPanel>
 
             <StackPanel>

@@ -5,7 +5,6 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Threading;
-using eChartsV5;
 using ECharts.Wpf;
 using Microsoft.Web.WebView2.Wpf;
 using Tests.ViewModels;
@@ -19,7 +18,7 @@ namespace Tests.Views
     {
         public const double ChartHeight = 460;
 
-        private readonly Control[] charts;
+        private readonly EChartsControl[] charts;
         private readonly StackPanel[] panels;
         private readonly List<Border> chartCards = [];
         private readonly EChartsDashboard? dashboard;
@@ -42,7 +41,7 @@ namespace Tests.Views
                 DataContext = data;
             panels = ChartPanel.Children.OfType<StackPanel>().ToArray();
             charts = panels
-                .SelectMany(panel => panel.Children.OfType<Control>())
+                .SelectMany(panel => panel.Children.OfType<EChartsControl>())
                 .ToArray();
             Loaded += DecorateGallery;
             Unloaded += (_, _) => galleryLifetime?.Cancel();
@@ -58,12 +57,8 @@ namespace Tests.Views
             var layout = new Grid();
             Content = layout;
             layout.Children.Add(ChartScrollViewer);
-            DashboardCharts = new ObservableCollection<EChartsChart>(charts.Select(control => control switch
-            {
-                eChartsControl legacy => legacy.Chart,
-                EChartsControl { Chart: { } chart } => chart,
-                _ => throw new InvalidOperationException("The demo chart has no description.")
-            }));
+            DashboardCharts = new ObservableCollection<EChartsChart>(charts.Select(control =>
+                control.Chart ?? throw new InvalidOperationException("The demo chart has no description.")));
             foreach (var chart in DashboardCharts)
                 chart.Height = ChartHeight;
             dashboard = new EChartsDashboard { ItemsSource = DashboardCharts };
@@ -79,12 +74,7 @@ namespace Tests.Views
 
         internal IWebView2[] Browsers => dashboard is not null
             ? dashboard.Browser is { } browser ? [browser] : []
-            : charts.Select(control => control switch
-              {
-                  eChartsControl legacy => legacy.Browser,
-                  EChartsControl chart => chart.Browser,
-                  _ => null
-              }).OfType<IWebView2>().ToArray();
+            : charts.Select(chart => chart.Browser).OfType<IWebView2>().ToArray();
 
         private void StyleIndividualCharts()
         {
@@ -262,10 +252,7 @@ namespace Tests.Views
                 dashboard.ReleasePage();
             else
                 foreach (var control in charts)
-                    if (control is eChartsControl legacy)
-                        legacy.ReleasePage();
-                    else if (control is EChartsControl chart)
-                        chart.ReleasePage();
+                    control.ReleasePage();
         }
     }
 }

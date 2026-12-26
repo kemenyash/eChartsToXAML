@@ -351,7 +351,7 @@ Median of three runs per configuration, rounded. The initial viewport showed thr
 
 ## Public controls
 
-Use `xmlns:charts="clr-namespace:ECharts.Wpf;assembly=ECharts.Wpf"` for the public controls. Existing `eChartsV5.Line` controls retain `clr-namespace:eChartsV5.Line;assembly=eChartsV5`.
+Use `xmlns:charts="clr-namespace:ECharts.Wpf;assembly=ECharts.Wpf"` for the public controls.
 
 ```xml
 <charts:BarChart ItemsSource="{Binding MonthlyOrders}" Height="300" />
@@ -365,4 +365,3 @@ Use `xmlns:charts="clr-namespace:ECharts.Wpf;assembly=ECharts.Wpf"` for the publ
 
 - `ECharts.Core` targets `net11.0` and contains the chart model, option builders, and data contracts.
 - `ECharts.Wpf` targets `net11.0-windows`, depends on Core, and contains the WPF controls, WebView2 host, and embedded ECharts bundle.
-- `eChartsV5` retains the existing XAML controls and delegates option generation to Core and rendering to `ECharts.Wpf`.

@@ -7,23 +7,21 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>ECharts.Wpf</PackageId>
-    <Version>0.1.0-preview.4</Version>
+    <Version>0.1.0-preview.5</Version>
     <Authors>eChartsToXAML contributors</Authors>
-    <Description>Apache ECharts controls and a shared WebView2 dashboard for WPF, with legacy XAML adapters.</Description>
+    <Description>Apache ECharts controls and a shared WebView2 dashboard for WPF with Live binding and sampling.</Description>
     <PackageTags>echarts;wpf;webview2;charts;dashboard</PackageTags>
     <RepositoryUrl>https://github.com/kemenyash/eChartsToXAML</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>NUGET.md</PackageReadmeFile>
     <PackageIcon>package-icon.png</PackageIcon>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PackageReleaseNotes>Preview of .NET 11 WPF controls, a shared WebView2 dashboard, and compatibility adapters for existing XAML.</PackageReleaseNotes>
-    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeLegacyAdapters</TargetsForTfmSpecificBuildOutput>
+    <PackageReleaseNotes>Preview of .NET 11 WPF controls, a shared WebView2 dashboard and background sampling.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\ECharts.Core\ECharts.Core.csproj" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2957.106" />
     <EmbeddedResource Include="Static\js\eCharts.js" />
-    <InternalsVisibleTo Include="eChartsV5" />
     <InternalsVisibleTo Include="Tests" />
     <None Include="..\NUGET.md" Pack="true" PackagePath="/" />
     <None Include="..\LICENSE" Pack="true" PackagePath="/" />
@@ -32,15 +30,4 @@
           PackagePath="third-party/%(Filename)%(Extension)" />
   </ItemGroup>
 
-  <Target Name="IncludeLegacyAdapters">
-    <MSBuild Projects="..\eChartsV5\eChartsV5.csproj" Targets="GetTargetPath"
-             Properties="Configuration=$(Configuration);TargetFramework=$(TargetFramework)">
-      <Output TaskParameter="TargetOutputs" ItemName="_LegacyAdapterAssembly" />
-    </MSBuild>
-    <Error Condition="'@(_LegacyAdapterAssembly)' == '' Or !Exists('@(_LegacyAdapterAssembly)')"
-           Text="Build eChartsToXAML.sln in $(Configuration) before packing ECharts.Wpf." />
-    <ItemGroup>
-      <BuildOutputInPackage Include="@(_LegacyAdapterAssembly)" />
-    </ItemGroup>
-  </Target>
 </Project>

@@ -1,4 +1,4 @@
-using eChartsV5.Interfaces;
+using ECharts.Core.Interfaces;
 using ECharts.Wpf;
 
 namespace Tests.Models;

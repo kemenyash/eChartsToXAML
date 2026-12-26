@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace eChartsV5.Interfaces
+namespace ECharts.Core.Interfaces
 {
     public interface ISeries
     {

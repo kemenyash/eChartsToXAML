@@ -1,4 +1,4 @@
-﻿namespace eChartsV5.Interfaces
+﻿namespace ECharts.Core.Interfaces
 {
     public interface IAreaGradientStyle
     {

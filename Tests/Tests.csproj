@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\eChartsV5\eChartsV5.csproj" />
     <ProjectReference Include="..\ECharts.Wpf\ECharts.Wpf.csproj" />
     <ProjectReference Include="..\ECharts.Core\ECharts.Core.csproj" />
   </ItemGroup>

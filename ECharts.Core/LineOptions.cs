@@ -1,4 +1,4 @@
-using eChartsV5.Interfaces;
+using ECharts.Core.Interfaces;
 
 namespace ECharts.Core;
 
