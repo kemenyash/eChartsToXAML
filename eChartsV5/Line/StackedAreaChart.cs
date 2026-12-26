@@ -1,19 +1,6 @@
 ﻿using eChartsV5.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace eChartsV5.Line
 {
@@ -89,23 +76,6 @@ namespace eChartsV5.Line
             DefaultStyleKeyProperty.OverrideMetadata(typeof(StackedAreaChart), new FrameworkPropertyMetadata(typeof(StackedAreaChart)));
         }
 
-        protected override string GetOption()
-        {
-            return Serialize(new
-            {
-                title = new { text = Title },
-                tooltip = new
-                {
-                    trigger = "axis",
-                    axisPointer = new { type = "cross", label = new { backgroundColor = "#6a7985" } }
-                },
-                legend = new { data = Series?.Select(series => series.Name) ?? [] },
-                toolbox = new { feature = new { saveAsImage = new { } } },
-                grid = new { left = "3%", right = "4%", bottom = "3%", outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
-                xAxis = new[] { new { type = "category", boundaryGap = false, data = XAxis } },
-                yAxis = new[] { new { type = "value" } },
-                series = Series ?? []
-            });
-        }
+        protected override string GetOption() => Serialize(ECharts.Core.ChartOptions.StackedArea(Title, XAxis, Series));
     }
 }

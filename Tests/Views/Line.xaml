@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:line="clr-namespace:eChartsV5.Line;assembly=eChartsV5"
-    xmlns:charts="clr-namespace:ECharts.Wpf;assembly=eChartsV5"
+    xmlns:charts="clr-namespace:ECharts.Wpf;assembly=ECharts.Wpf"
     xmlns:local="clr-namespace:Tests.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:Tests.ViewModels"
@@ -14,92 +14,86 @@
         <vm:LineViewModel />
     </UserControl.DataContext>
 
-    <ScrollViewer x:Name="ChartScrollViewer" Height="750">
-        <WrapPanel x:Name="ChartPanel">
-
-            <WrapPanel.Resources>
-                <Style TargetType="{x:Type StackPanel}">
-                    <Setter Property="Margin" Value="20,0" />
-                </Style>
-            </WrapPanel.Resources>
-
+    <ScrollViewer x:Name="ChartScrollViewer" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="ChartPanel" Margin="24,20,24,20">
 
             <StackPanel>
-                <line:BasicLineChart
-                    ContainerWidth="900"
+                <line:BasicLineChart Background="{Binding ChartBackground}"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding BasicLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:SmoothedLineChart
-                    ContainerWidth="900"
+                <line:SmoothedLineChart Background="{Binding ChartBackground}"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding SmoothedLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:BasicAreaChart
-                    ContainerWidth="900"
+                <line:BasicAreaChart Background="{Binding ChartBackground}"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding BasicAreaChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:StackedLineChart
+                <line:StackedLineChart Background="{Binding ChartBackground}"
                     Title="Stacked Line Chart"
-                    ContainerWidth="900"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding StackedLineChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:StackedAreaChart
+                <line:StackedAreaChart Background="{Binding ChartBackground}"
                     Title="Stacked Area Chart"
-                    ContainerWidth="900"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding StackedAreaChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:GradientStackedAreaChart
+                <line:GradientStackedAreaChart Background="{Binding ChartBackground}"
                     Title="Gradient Stacked Area Chart"
-                    ContainerWidth="900"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding GradientStackedAreaChartSeries}"
                     XAxis="{Binding Week}" />
             </StackPanel>
 
             <StackPanel>
-                <line:BumpRankingChart
+                <line:BumpRankingChart Background="{Binding ChartBackground}"
                     Title="Bump Chart (Ranking)"
                     BumpRankings="{Binding BumpRankings}"
-                    ContainerWidth="900" />
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900" />
             </StackPanel>
 
             <StackPanel>
-                <line:TemperatureChangeChart
+                <line:TemperatureChangeChart Background="{Binding ChartBackground}"
                     Title="Temperature Change"
-                    ContainerWidth="900"
+                    ContainerHeight="{x:Static local:Line.ChartHeight}" ContainerWidth="900"
                     Series="{Binding TemperatureChartSeries}"
                     XAxis="{Binding TemperatureChartXAxis}"
                     YAxis="{Binding TemperatureChartYAxis}" />
             </StackPanel>
 
             <StackPanel>
-                <charts:BarChart Width="900" Height="300" Title="Monthly orders"
+                <charts:BarChart Background="{Binding ChartBackground}" Width="900" Height="{x:Static local:Line.ChartHeight}" Title="Monthly orders"
                                  ItemsSource="{Binding SampleValues}" />
             </StackPanel>
             <StackPanel>
-                <charts:PieChart Width="900" Height="300" Title="Orders by month"
+                <charts:PieChart Background="{Binding ChartBackground}" Width="900" Height="{x:Static local:Line.ChartHeight}" Title="Orders by month"
                                  ItemsSource="{Binding SampleValues}" />
             </StackPanel>
             <StackPanel>
-                <charts:DonutChart Width="900" Height="300" Title="Orders by month (donut)"
+                <charts:DonutChart Background="{Binding ChartBackground}" Width="900" Height="{x:Static local:Line.ChartHeight}" Title="Orders by month (donut)"
                                    ItemsSource="{Binding SampleValues}" />
             </StackPanel>
             <StackPanel>
-                <charts:EChartsControl Width="900" Height="300" Chart="{Binding MixedChart}" />
+                <charts:EChartsControl Background="{Binding ChartBackground}" Width="900" Height="{x:Static local:Line.ChartHeight}" Chart="{Binding MixedChart}" />
             </StackPanel>
-        </WrapPanel>
+        </StackPanel>
     </ScrollViewer>
 </UserControl>

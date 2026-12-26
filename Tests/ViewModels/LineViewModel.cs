@@ -1,23 +1,110 @@
 ﻿using eChartsV5.Interfaces;
-using System;
+using ECharts.Core;
 using ECharts.Wpf;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
+using System.Windows.Media;
 using Tests.Models;
 
 namespace Tests.ViewModels
 {
     public class LineViewModel : ViewModelBase
     {
-        public ObservableCollection<ChartValue> SampleValues { get; } =
+        private Brush? chartBackground;
+        public Brush? ChartBackground
+        {
+            get => chartBackground;
+            set
+            {
+                chartBackground = value;
+                OnPropertyChanged(nameof(ChartBackground));
+            }
+        }
+
+        public ObservableCollection<ChartValue> SampleValues { get; private set; } =
             [new("Jan", 120), new("Feb", 150), new("Mar", 135), new("Apr", 180)];
 
-        public EChartsChart MixedChart { get; } = new() { Key = "MixedLineBar" };
+        public GalleryDataset GenerateDataset(DatasetProfile profile, Random? random = null)
+        {
+            random ??= Random.Shared;
+            int count = Week.Count;
+
+            int NextValue(int baseline, int index)
+            {
+                int variation = Math.Max(1, baseline * profile.VariationPercent / 100);
+                int trend = baseline * profile.TrendPercent * index / Math.Max(1, count - 1) / 100;
+                return Math.Max(1, baseline + trend + random.Next(-variation, variation + 1));
+            }
+
+            int[] Points(int baseline) => Enumerable.Range(0, count)
+                .Select(index => NextValue(baseline, index)).ToArray();
+
+            int[][] Series(int seriesCount, int baseline) =>
+                Enumerable.Range(0, seriesCount).Select(index => Points(baseline * (index + 1))).ToArray();
+
+            var lows = Points(6);
+            var highs = lows.Select(value => value + random.Next(3, 9)).ToArray();
+            var orders = SampleValues.Select((item, index) => item with { Value = NextValue(140 + index * 12, index) }).ToArray();
+            var ranksByYear = BumpRankings.Select(item => item.Year).Distinct().Select(_ =>
+            {
+                var ranks = Enumerable.Range(1, BumpRankings.Count).ToArray();
+                random.Shuffle(ranks);
+                return ranks;
+            }).ToArray();
+
+            return new GalleryDataset(
+                Week.ToArray(), Points(190), Points(1050), Points(900),
+                Series(StackedLineChartSeries.Count, 130), Series(StackedAreaChartSeries.Count, 150),
+                Series(GradientStackedAreaChartSeries.Count, 110), highs, lows,
+                BumpRankings.Select((item, index) => (IBumpRanking)new BumpRanking
+                {
+                    Name = item.Name,
+                    Year = item.Year,
+                    Ranking = ranksByYear.Select(ranks => ranks[index]).ToArray()
+                }).ToArray(),
+                orders, orders.Select((_, index) => NextValue(5, index)).ToArray());
+        }
+
+        public void ApplyDataset(GalleryDataset dataset)
+        {
+            ArgumentNullException.ThrowIfNull(dataset);
+            int count = dataset.Categories.Count;
+            if (dataset.Line.Count != count || dataset.SmoothLine.Count != count || dataset.Area.Count != count ||
+                dataset.Highs.Count != count || dataset.Lows.Count != count || dataset.Orders.Count != dataset.Conversion.Count ||
+                !Matches(dataset.StackedLines, StackedLineChartSeries.Count, count) ||
+                !Matches(dataset.StackedAreas, StackedAreaChartSeries.Count, count) ||
+                !Matches(dataset.GradientAreas, GradientStackedAreaChartSeries.Count, count))
+                throw new ArgumentException("Dataset dimensions must match the gallery's chart series and categories.", nameof(dataset));
+
+            if (!Week.SequenceEqual(dataset.Categories))
+                Week = new ObservableCollection<string>(dataset.Categories);
+            BasicLineChartSeries = new ObservableCollection<int>(dataset.Line);
+            SmoothedLineChartSeries = new ObservableCollection<int>(dataset.SmoothLine);
+            BasicAreaChartSeries = new ObservableCollection<int>(dataset.Area);
+            StackedLineChartSeries = WithValues(StackedLineChartSeries, dataset.StackedLines);
+            StackedAreaChartSeries = WithValues(StackedAreaChartSeries, dataset.StackedAreas);
+            GradientStackedAreaChartSeries = WithValues(GradientStackedAreaChartSeries, dataset.GradientAreas);
+            if (TemperatureChartXAxis.Data is not IEnumerable<string> temperatureCategories ||
+                !temperatureCategories.SequenceEqual(dataset.Categories))
+                TemperatureChartXAxis = new Axis { Type = "category", BoundaryGap = false, Data = Week.ToArray() };
+            TemperatureChartSeries = WithValues(TemperatureChartSeries, [dataset.Highs.ToArray(), dataset.Lows.ToArray()]);
+            BumpRankings = new ObservableCollection<IBumpRanking>(dataset.Rankings);
+            SampleValues = new ObservableCollection<ChartValue>(dataset.Orders);
+            OnPropertyChanged(nameof(SampleValues));
+            MixedChart.SetOptions(CreateMixedOptions(dataset.Orders, dataset.Conversion));
+        }
+
+        private static bool Matches(IReadOnlyList<int[]> values, int seriesCount, int categories) =>
+            values.Count == seriesCount && values.All(series => series.Length == categories);
+
+        private static ObservableCollection<ISeries> WithValues(IReadOnlyList<ISeries> series, IReadOnlyList<int[]> values)
+        {
+            for (int index = 0; index < series.Count; index++)
+                series[index].Data = values[index].ToArray();
+
+            return new ObservableCollection<ISeries>(series);
+        }
+
+        public EChartsChart MixedChart { get; }
 
         #region Properties
         private ObservableCollection<ISeries> stackedLineChartSeries;
@@ -146,24 +233,27 @@ namespace Tests.ViewModels
         public LineViewModel()
         {
             Initialiozation();
-            MixedChart.SetOptions(new
-            {
-                title = new { text = "Orders and conversion rate" },
-                tooltip = new { trigger = "axis" },
-                legend = new { },
-                xAxis = new { type = "category", data = new[] { "Jan", "Feb", "Mar", "Apr" } },
-                yAxis = new[]
-                {
-                    new { type = "value", name = "Orders" },
-                    new { type = "value", name = "Conversion (%)" }
-                },
-                series = new[]
-                {
-                    new { name = "Orders", type = "bar", yAxisIndex = 0, data = new[] { 120, 150, 135, 180 } },
-                    new { name = "Conversion", type = "line", yAxisIndex = 1, data = new[] { 3, 4, 4, 5 } }
-                }
-            });
+            MixedChart = new EChartsChart(ChartDefinition.FromOptions(
+                CreateMixedOptions(SampleValues, [3, 4, 4, 5]), key: "MixedLineBar"));
         }
+
+        private static object CreateMixedOptions(IReadOnlyList<ChartValue> orders, IReadOnlyList<int> conversion) => new
+        {
+            title = new { text = "Orders and conversion rate" },
+            tooltip = new { trigger = "axis" },
+            legend = new { },
+            xAxis = new { type = "category", data = orders.Select(order => order.Name) },
+            yAxis = new[]
+            {
+                new { type = "value", name = "Orders" },
+                new { type = "value", name = "Conversion (%)" }
+            },
+            series = new object[]
+            {
+                new { name = "Orders", type = "bar", yAxisIndex = 0, data = orders.Select(order => order.Value) },
+                new { name = "Conversion", type = "line", yAxisIndex = 1, data = conversion }
+            }
+        };
 
         private void Initialiozation()
         {

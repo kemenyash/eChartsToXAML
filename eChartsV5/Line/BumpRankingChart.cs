@@ -1,21 +1,6 @@
 ﻿using eChartsV5.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Text.Json;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace eChartsV5.Line
 {
@@ -76,44 +61,6 @@ namespace eChartsV5.Line
 
         }
 
-        protected override string GetOption()
-        {
-            var rankings = BumpRankings ?? [];
-            return Serialize(new
-            {
-                title = new { text = Title },
-                tooltip = new { trigger = "item" },
-                grid = new { left = 30, right = 110, bottom = 30, outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
-                toolbox = new { feature = new { saveAsImage = new { } } },
-                xAxis = new
-                {
-                    type = "category",
-                    splitLine = new { show = true },
-                    axisLabel = new { margin = 30, fontSize = 16 },
-                    boundaryGap = false,
-                    data = rankings.Select(ranking => ranking.Year).Distinct()
-                },
-                yAxis = new
-                {
-                    type = "value",
-                    axisLabel = new { margin = 30, fontSize = 16, formatter = "#{value}" },
-                    inverse = true,
-                    interval = 1,
-                    min = 1,
-                    max = Math.Max(1, rankings.Count)
-                },
-                series = rankings.Select(ranking => new
-                {
-                    name = ranking.Name,
-                    symbolSize = 20,
-                    type = "line",
-                    smooth = true,
-                    emphasis = new { focus = "series" },
-                    endLabel = new { show = true, formatter = "{a}", distance = 20 },
-                    lineStyle = new { width = 4 },
-                    data = ranking.Ranking
-                })
-            });
-        }
+        protected override string GetOption() => Serialize(ECharts.Core.ChartOptions.BumpRanking(Title, BumpRankings));
     }
 }

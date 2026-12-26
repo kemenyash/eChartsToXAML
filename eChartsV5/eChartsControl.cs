@@ -1,21 +1,11 @@
-﻿using System.Text;
+﻿using ECharts.Core;
 using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Wpf;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using System.IO;
-using System.Reflection;
 using eChartsV5.Line;
-using System.ComponentModel;
-using System.Text.Json.Serialization;
 using System.Text.Json;
 using ECharts.Wpf;
 
@@ -30,8 +20,7 @@ namespace eChartsV5
         private EChartsControl? chartHost;
         private EChartsChart? chart;
         private DispatcherOperation? optionsRefresh;
-        internal WebView2? Browser => chartHost?.Browser ?? basicContainer;
-        internal static string BrowserLibrary => eChartsCore;
+        internal IWebView2? Browser => chartHost?.Browser ?? basicContainer;
         #endregion
 
         #region Parent properties
@@ -156,15 +145,12 @@ namespace eChartsV5
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(eChartsControl),
                 new FrameworkPropertyMetadata(typeof(eChartsControl)));
-            eChartsCore = GetEmbeddedResourceContent($"Static.js.eCharts.js");
+            eChartsCore = BrowserLibrary.Script;
         }
 
         public eChartsControl()
         {
-            jsonSerializeOptions = new JsonSerializerOptions
-            {
-                DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
-            };
+            jsonSerializeOptions = new JsonSerializerOptions(ChartDefinition.SerializerOptions);
             SetCurrentValue(HeightProperty, 310d);
             SetCurrentValue(WidthProperty, 710d);
         }
@@ -215,8 +201,6 @@ namespace eChartsV5
         }
         protected string GraphHtml()
         {
-            var hexToRgbaConverter = HexToRgbaConverterFunction();
-            var containerUpdater = UpdateActualContainerSizeFunction();
             var option = GetOption();
 
             return $@"<!DOCTYPE html>
@@ -264,8 +248,6 @@ namespace eChartsV5
         {
             var hexToRgbaConverter = HexToRgbaConverterFunction();
             var containerUpdater = UpdateActualContainerSizeFunction();
-            var option = GetOption();
-
             return $"{eChartsCore} {hexToRgbaConverter} {containerUpdater}";
         }
 
@@ -276,26 +258,9 @@ namespace eChartsV5
 
             await basicContainer.EnsureCoreWebView2Async();
 
-            string graphHtml = GraphHtml(); ;
+            string graphHtml = GraphHtml();
 
             basicContainer.NavigateToString(graphHtml);
-        }
-        private static string GetEmbeddedResourceContent(string resourceName)
-        {
-            string fullResourceName = $"{Assembly.GetExecutingAssembly().GetName().Name}.{resourceName}";
-
-            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(fullResourceName))
-            {
-                if (stream == null)
-                {
-                    throw new FileNotFoundException($"Resource '{fullResourceName}' not found.");
-                }
-
-                using (StreamReader reader = new StreamReader(stream, Encoding.UTF8))
-                {
-                    return reader.ReadToEnd();
-                }
-            }
         }
         private void BindWebViewSize()
         {

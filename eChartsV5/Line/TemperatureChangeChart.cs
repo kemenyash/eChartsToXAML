@@ -1,19 +1,6 @@
 ﻿using eChartsV5.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace eChartsV5.Line
 {
@@ -92,42 +79,8 @@ namespace eChartsV5.Line
             DefaultStyleKeyProperty.OverrideMetadata(typeof(TemperatureChangeChart), new FrameworkPropertyMetadata(typeof(TemperatureChangeChart)));
         }
 
-        protected override string GetOption()
-        {
-            return Serialize(new
-            {
-                title = new { text = Title },
-                tooltip = new { trigger = "axis" },
-                legend = new { },
-                toolbox = new
-                {
-                    show = true,
-                    feature = new
-                    {
-                        dataZoom = new { yAxisIndex = "none" },
-                        dataView = new { readOnly = false },
-                        magicType = new { type = new[] { "line", "bar" } },
-                        restore = new { },
-                        saveAsImage = new { }
-                    }
-                },
-                xAxis = AxisOption(XAxis),
-                yAxis = AxisOption(YAxis),
-                series = Series ?? []
-            });
-        }
+        protected override string GetOption() => Serialize(ECharts.Core.ChartOptions.Temperature(Title, XAxis, YAxis, Series));
 
-        private static object? AxisOption(IAxis? axis) => axis is null ? null : new
-        {
-            type = axis.Type,
-            splitLine = axis.SplitLine,
-            axisLabel = axis.AxisLabel,
-            boundaryGap = axis.BoundaryGap,
-            data = axis.Data,
-            inverse = axis.Inverse,
-            interval = axis.Interval == 0 ? (int?)null : axis.Interval,
-            min = axis.Min == 0 && axis.Max == 0 ? (int?)null : axis.Min,
-            max = axis.Min == 0 && axis.Max == 0 ? (int?)null : axis.Max
-        };
+
     }
 }

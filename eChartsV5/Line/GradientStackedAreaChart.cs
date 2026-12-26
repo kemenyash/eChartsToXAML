@@ -1,20 +1,6 @@
 ﻿using eChartsV5.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using System.Xml.Linq;
 
 namespace eChartsV5.Line
 {
@@ -86,55 +72,8 @@ namespace eChartsV5.Line
         }
 
         protected string GetSeries() =>
-            string.Join(",", GetSeriesOptions().Select(series => Serialize(series)));
+            string.Join(",", ECharts.Core.ChartOptions.GradientSeries(Series).Select(series => Serialize(series)));
 
-        private IEnumerable<object> GetSeriesOptions()
-        {
-            return (Series ?? []).Select(series => new
-            {
-                name = series.Name,
-                type = "line",
-                stack = series.StackValue,
-                smooth = series.Smooth,
-                lineStyle = series.LineStyle,
-                showSymbol = false,
-                areaStyle = new
-                {
-                    opacity = 0.8,
-                    color = series.AreaStyle is IAreaGradientStyle style ? new
-                    {
-                        type = "linear",
-                        x = style.X0,
-                        y = style.Y0,
-                        x2 = style.X1,
-                        y2 = style.Y1,
-                        colorStops = style.GradientProps.Select(stop => new { offset = stop.Offset, color = stop.Color }),
-                        global = false
-                    } : null
-                },
-                emphasis = series.Emphasis,
-                data = series.Data
-            });
-        }
-
-        protected override string GetOption()
-        {
-            return Serialize(new
-            {
-                color = new[] { "#80FFA5", "#00DDFF", "#37A2FF", "#FF0087", "#FFBF00" },
-                title = new { text = Title },
-                tooltip = new
-                {
-                    trigger = "axis",
-                    axisPointer = new { type = "cross", label = new { backgroundColor = "#6a7985" } }
-                },
-                legend = new { data = Series?.Select(series => series.Name) ?? [] },
-                toolbox = new { feature = new { saveAsImage = new { } } },
-                grid = new { left = "3%", right = "4%", bottom = "3%", outerBoundsMode = "same", outerBoundsContain = "axisLabel" },
-                xAxis = new[] { new { type = "category", boundaryGap = false, data = XAxis } },
-                yAxis = new[] { new { type = "value" } },
-                series = GetSeriesOptions()
-            });
-        }
+        protected override string GetOption() => Serialize(ECharts.Core.ChartOptions.GradientArea(Title, XAxis, Series));
     }
 }

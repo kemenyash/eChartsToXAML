@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>ECharts.Core</PackageId>
+    <Version>0.1.0-preview.3</Version>
+    <Authors>eChartsToXAML contributors</Authors>
+    <Description>Platform-independent chart definitions and option models for Apache ECharts.</Description>
+    <PackageTags>echarts;charts;visualization</PackageTags>
+    <RepositoryUrl>https://github.com/kemenyash/eChartsToXAML</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Preview of platform-independent ECharts definitions and option models for .NET 11.</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ECharts.Wpf" />
+    <InternalsVisibleTo Include="eChartsV5" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Include="..\LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
